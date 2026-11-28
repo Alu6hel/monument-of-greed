@@ -4742,6 +4742,13 @@ body.theme-obsidian-oled .currency-selector-pill .curr-sym {
   border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
+.tool-tile-icon-wrap.atm-accent {
+  background: rgba(14, 165, 233, 0.15);
+  color: #0ea5e9;
+  border: 1px solid rgba(14, 165, 233, 0.3);
+}
+
+
 .tool-tile-info {
   display: flex;
   flex-direction: column;

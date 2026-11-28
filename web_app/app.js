@@ -9473,8 +9473,10 @@ physical surface intact qualify for 100% legal face-value reimbursement.
     const tJigsaw = document.getElementById('tile-jigsaw-assembler');
     const tBatch = document.getElementById('tile-disaster-batch');
     const tLightbox = document.getElementById('tile-watermark-lightbox');
+    const tAtm = document.getElementById('tile-atm-cashout');
     const btnWfShield = document.getElementById('btn-workflow-counter-shield');
     const btnWfJigsaw = document.getElementById('btn-workflow-jigsaw');
+    const btnWfAtm = document.getElementById('btn-workflow-atm-cashout');
 
     if (tShield) tShield.addEventListener('click', () => window.openCounterShield && window.openCounterShield());
     if (btnWfShield) btnWfShield.addEventListener('click', () => window.openCounterShield && window.openCounterShield());
@@ -9482,7 +9484,10 @@ physical surface intact qualify for 100% legal face-value reimbursement.
     if (btnWfJigsaw) btnWfJigsaw.addEventListener('click', () => window.openJigsawAssembler && window.openJigsawAssembler());
     if (tBatch) tBatch.addEventListener('click', () => window.openBatchManifest && window.openBatchManifest());
     if (tLightbox) tLightbox.addEventListener('click', () => window.openWatermarkLightbox && window.openWatermarkLightbox());
+    if (tAtm) tAtm.addEventListener('click', () => window.openAtmProtocol && window.openAtmProtocol());
+    if (btnWfAtm) btnWfAtm.addEventListener('click', () => window.openAtmProtocol && window.openAtmProtocol());
   }
+
 
   // =========================================================================
   // 38. STATUTORY & FORENSIC KNOWLEDGE BASE (Info-Circle "ⓘ" System)
@@ -9750,8 +9755,44 @@ physical surface intact qualify for 100% legal face-value reimbursement.
         { code: 'Federal Reserve Currency Manual', title: 'Verification and Processing Procedures', authority: 'Federal Reserve System' },
         { code: 'BEP Claim Adjudication Standard', title: 'Mutilated Currency Case Tracking Guidelines', authority: 'Bureau of Engraving and Printing' }
       ]
+    },
+
+    'atm-deposit-salvage': {
+      badge: 'OFFICIAL ATM DEPOSIT PROTOCOL',
+      icon: '🏧',
+      title: 'ATM Instant Cash-Out & Leading Edge Feeder Protocol',
+      summary: 'Using automated cash deposit terminals to credit accounts and cash out damaged banknotes.',
+      content: `
+        <div class="info-section">
+          <h4>Instant Account Credit & Cash-Out Mechanism</h4>
+          <p>Any modern intelligent deposit ATM (Cash Recycler / Automated Deposit Terminal) operated by your commercial bank validates genuine banknotes and immediately credits <strong>100% of the face value</strong> to your checking or savings account. Once credited, you can immediately withdraw crisp cash from the same machine—effectively cashing out your damaged note instantly without waiting in line for a teller.</p>
+        </div>
+        <div class="info-section" style="background:rgba(239, 68, 68, 0.08);border-left:4px solid #ef4444;padding:12px;border-radius:6px;margin:12px 0;">
+          <h4 style="color:#f87171;margin-top:0;">CRITICAL REQUIREMENT: Insert Good Side First</h4>
+          <p style="margin-bottom:0;">Automated banknote acceptors use high-speed motorized rubber belts and feed rollers operating at <strong>5 to 10 bills per second</strong>. If you insert a torn, ragged, or missing edge first, the rollers will catch the irregular corner, causing an <strong>accordion paper jam or optical skew error</strong>. Always smooth the note flat and feed the <strong>cleanest, straightest, intact edge first</strong> into the bill validator slot.</p>
+        </div>
+        <div class="info-section">
+          <h4>Banknote Acceptance vs. Rejection Rules</h4>
+          <p>ATMs accept notes with minor to moderate physical damage (edge tears, missing corners, folds, soil) as long as key security features (magnetic ink, infrared markers, watermarks) are detected. Accepted damaged notes are sorted into an internal "unfit" cassette and returned to the central bank for destruction.</p>
+        </div>
+        <div class="info-section">
+          <h4>Essential Multi-Point Disclaimer</h4>
+          <ul style="padding-left:18px;margin-top:6px;line-height:1.6;font-size:0.85rem;">
+            <li><strong>Bank Account Required:</strong> You must have an active debit card or account with that bank or partner ATM network to accept the deposit credit.</li>
+            <li><strong>Do Not Force Rejections:</strong> If an ATM rejects or ejects the note, do not attempt to force it into the feeder slot.</li>
+            <li><strong>Teller / Mail-In Fallback:</strong> Heavily burned, taped, or shredded notes rejected by ATMs should be presented to a human bank teller or mailed to the official central bank Mutilated Currency Division under statutory rules.</li>
+          </ul>
+        </div>
+      `,
+      citations: [
+        { code: '12 CFR Part 229 (Reg CC)', title: 'Expedited Funds Availability Act & ATM Deposits', authority: 'Federal Reserve Board of Governors' },
+        { code: 'Decision ECB/2013/10', title: 'Recirculation and Fitness Checks of Euro Banknotes', authority: 'European Central Bank' },
+        { code: 'Bank of England Cash Rules', title: 'Machine-Dispensed and Recycled Currency Standards', authority: 'Bank of England' },
+        { code: 'Diebold Nixdorf & NCR Guidelines', title: 'Automated Deposit Terminal Media Transport Specifications', authority: 'ATM Industry Association (ATMIA)' }
+      ]
     }
   };
+
 
   function initInfoSystem() {
     const modal = document.getElementById('modal-info-sheet');
@@ -9826,6 +9867,7 @@ physical surface intact qualify for 100% legal face-value reimbursement.
     });
 
     window.openStatutoryInfo = openInfoSheet;
+    window.openAtmProtocol = () => openInfoSheet('atm-deposit-salvage');
   }
 
   // Window bridge for external triggers and automated verification

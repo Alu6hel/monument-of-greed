@@ -848,6 +848,26 @@
   }
 };
 
+  const ATM_UNIVERSAL_RULE = {
+    "en": "Any intelligent deposit ATM (cash recycler) that accepts cash deposits can be used to cash out 100% of the value of an authentic damaged note by crediting your account for immediate withdrawal.",
+    "hi": "कोई भी स्मार्ट कैश डिपॉजिट एटीएम (कैश रिसाइक्लर) क्षतिग्रस्त नोटों का पूरा 100% अंकित मूल्य आपके खाते में जमा करके तत्काल नकद निकासी के लिए उपयोग किया जा सकता है।",
+    "es": "Cualquier cajero automático con depósito (reciclador de efectivo) permite cobrar el 100% del valor nominal del billete dañado mediante abono en cuenta para retiro inmediato en efectivo.",
+    "de": "Jeder Einzahlungs-Geldautomat (Cash-Recycler) kann genutzt werden, um 100 % des Nennwerts beschädigter Banknoten durch direkte Kontogutschrift sofort in bar auszuzahlen.",
+    "fr": "Tout guichet automatique acceptant les dépôts (recycleur de billets) permet d'encaisser 100 % de la valeur faciale du billet endommagé via un crédit sur compte pour un retrait immédiat.",
+    "ja": "入金対応ATM（現金還流機）を利用することで、真正な損傷紙幣の額面100%を口座に入金し、即座に現金として引き出す（現金化する）ことができます。",
+    "zh": "任何支持现金存入的智能ATM（存取款一体机）均可用于全额兑现符合标准的残损纸币，直接将全额面值计入银行账户并可即时提取现金。"
+  };
+
+  const ATM_UNIVERSAL_DISCLAIMER = {
+    "en": "CRITICAL MANDATORY REQUIREMENT: Insert the note GOOD/INTACT SIDE FIRST. Modern ATM bill acceptors use high-speed rollers (5-10 bills/sec) and optical sensors; feeding a torn or ragged edge first causes accordion transport jams and skew rejection. Requires an active bank account. If rejected by the ATM, do not force it; exchange via bank teller or central bank statutory mail-in submission.",
+    "hi": "महत्वपूर्ण वैधानिक चेतावनी: नोट को हमेशा अच्छे/अखंड किनारे की तरफ से पहले डालें। हाई-स्पीड रोलर्स फटे किनारे को पकड़कर जैम कर सकते हैं। बैंक खाता अनिवार्य है। यदि एटीएम अस्वीकार करे, तो बैंक टेलर या केंद्रीय बैंक में जमा करें।",
+    "es": "AVISO CRÍTICO OBLIGATORIO: Inserte el billete por el LADO BUENO/INTACTO PRIMERO. Introducir un borde rasgado provoca atascos en los rodillos de alta velocidad y rechazo de sensores. Requiere cuenta bancaria activa. Si el cajero lo rechaza, no lo fuerce; acuda a ventanilla bancaria.",
+    "de": "WICHTIGER VERPFLICHTENDER HINWEIS: Führen Sie die Banknote mit der GUTEN/INTAKTEN SEITE ZUERST ein. Das Einführen der beschädigten Kante führt zu Rollenstaus und Sensorabweisung. Erfordert ein aktives Bankkonto. Bei Ablehnung durch den Automaten am Bankschalter einreichen.",
+    "fr": "AVIS CRITIQUE OBLIGATOIRE : Insérez le billet par le CÔTÉ INTACT EN PREMIER. Présenter le bord déchiré provoque des bourrages dans les rouleaux haute vitesse et le rejet des capteurs. Nécessite un compte bancaire actif. En cas de rejet, présentez-le au guichet.",
+    "ja": "重要免責事項・必須手順：紙幣は必ず「破損していない正常な端（良品側）」から先に挿入してください。破れた側から挿入すると高速搬送ローラーの紙詰まりや光学エラーの原因となります。有効な口座が必要です。ATMで返却された場合は無理に通さず、窓口で引換してください。",
+    "zh": "重要免责声明及操作规范：必须【完好端先行】插入纸币。若将撕裂、破损边缘朝前放入，会导致高速进钞滚轮卡钞或传感器拒钞。必须持有有效银行账户。若ATM退钞请勿强行放入，须转交人工柜台或法定兑换机构。"
+  };
+
   function getLocalizedCurrency(code, lang) {
     const loc = lang || (window.i18n ? window.i18n.getLanguage() : 'en');
     const cData = CURRENCY_LOCALIZATIONS[code] || CURRENCY_LOCALIZATIONS['USD'];
@@ -857,10 +877,15 @@
       authority: (cData.authority && (cData.authority[loc] || cData.authority['en'])) || '',
       statutoryCode: (cData.statutoryCode && (cData.statutoryCode[loc] || cData.statutoryCode['en'])) || '',
       thresholdRule: (cData.thresholdRule && (cData.thresholdRule[loc] || cData.thresholdRule['en'])) || '',
-      talkTrack: (cData.talkTrack && (cData.talkTrack[loc] || cData.talkTrack['en'])) || ''
+      talkTrack: (cData.talkTrack && (cData.talkTrack[loc] || cData.talkTrack['en'])) || '',
+      atmRule: (cData.atmRule && (cData.atmRule[loc] || cData.atmRule['en'])) || (ATM_UNIVERSAL_RULE[loc] || ATM_UNIVERSAL_RULE['en']),
+      atmDisclaimer: (cData.atmDisclaimer && (cData.atmDisclaimer[loc] || cData.atmDisclaimer['en'])) || (ATM_UNIVERSAL_DISCLAIMER[loc] || ATM_UNIVERSAL_DISCLAIMER['en'])
     };
   }
 
   window.CURRENCY_LOCALIZATIONS = CURRENCY_LOCALIZATIONS;
+  window.ATM_UNIVERSAL_RULE = ATM_UNIVERSAL_RULE;
+  window.ATM_UNIVERSAL_DISCLAIMER = ATM_UNIVERSAL_DISCLAIMER;
   window.getLocalizedCurrency = getLocalizedCurrency;
 })(typeof window !== 'undefined' ? window : this);
+

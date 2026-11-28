@@ -72,6 +72,7 @@
       actionTellerScript: 'Teller Script',
       actionMailer: 'Mailer',
       actionScanBill: 'Scan Bill',
+      actionAtmCashOut: 'ATM Cash-Out',
 
       lawAuthorityTitle: 'Official Central Bank Law & Authority',
       centralAuthorityLabel: 'Central Authority:',
@@ -88,6 +89,11 @@
       tool3Desc: 'Inventory stacks of cash damaged by fire, flood, or safe trauma',
       tool4Title: 'Watermark & UV Lab',
       tool4Desc: 'Substrate backlight illumination & 365nm spectral security filter',
+      tool5Title: 'ATM Instant Cash-Out',
+      tool5Desc: 'Deposit damaged note at any cash-in ATM for 100% face-value cash out (Good side first)',
+      atmGoodSideBadge: 'CRITICAL: INSERT GOOD SIDE FIRST',
+      atmGoodSideWarning: 'High-speed ATM feeder rollers (5-10 bills/sec) will accordion-jam torn edges. Always feed the straight, intact/good edge first into the deposit slot!',
+
 
       reciprocityBadge: '🎁 UNLOCKED BEARER GIFT • $49 VALUE FREE',
       reciprocityTitle: 'Free Currency Recovery Kit',
@@ -277,6 +283,7 @@
       actionTellerScript: 'टेलर स्क्रिप्ट',
       actionMailer: 'मेलर',
       actionScanBill: 'नोट स्कैन करें',
+      actionAtmCashOut: 'एटीएम कैश-आउट',
 
       lawAuthorityTitle: 'आधिकारिक केंद्रीय बैंक कानून एवं प्राधिकरण',
       centralAuthorityLabel: 'केंद्रीय प्राधिकरण:',
@@ -293,6 +300,11 @@
       tool3Desc: 'आग, बाढ़ या क्षति से प्रभावित नोटों के ढेर का इन्वेंट्री बनाएं',
       tool4Title: 'वॉटरमार्क और यूवी लैब',
       tool4Desc: 'बैकलाइट रोशनी और 365nm सुरक्षा फिल्टर के साथ परीक्षण',
+      tool5Title: 'एटीएम इंस्टेंट कैश-आउट',
+      tool5Desc: 'कैश डिपॉजिट एटीएम में जमा करें और 100% अंकित मूल्य तुरंत निकालें (अच्छा हिस्सा पहले)',
+      atmGoodSideBadge: 'अनिवार्य चेतावनी: अच्छा हिस्सा पहले डालें',
+      atmGoodSideWarning: 'हाई-स्पीड एटीएम रोलर्स फटे किनारे को पकड़कर जैम कर सकते हैं। हमेशा सीधा और अखंड किनारा पहले डालें!',
+
 
       reciprocityBadge: '🎁 उपहार • $49 मूल्य बिल्कुल मुफ़्त',
       reciprocityTitle: 'मुफ़्त मुद्रा रिकवरी किट',
@@ -482,6 +494,7 @@
       actionTellerScript: 'Guión de Cajero',
       actionMailer: 'Sobre Postal',
       actionScanBill: 'Escanear Billete',
+      actionAtmCashOut: 'Cobro por Cajero',
 
       lawAuthorityTitle: 'Ley y Autoridad Oficial del Banco Central',
       centralAuthorityLabel: 'Autoridad Central:',
@@ -498,6 +511,11 @@
       tool3Desc: 'Inventaríe fajos de billetes dañados por incendio, inundación o cajas fuertes',
       tool4Title: 'Laboratorio de Marca de Agua y UV',
       tool4Desc: 'Iluminación traslúcida de sustrato y filtro de seguridad espectral de 365 nm',
+      tool5Title: 'Cobro Inmediato en Cajero',
+      tool5Desc: 'Deposite en cajeros con ingreso para cobrar el 100% del valor nominal (Lado intacto primero)',
+      atmGoodSideBadge: 'AVISO CRÍTICO: INSERTE LADO BUENO PRIMERO',
+      atmGoodSideWarning: 'Los rodillos de alta velocidad del cajero atascan los bordes rotos. ¡Introduzca siempre el borde recto e intacto primero!',
+
 
       reciprocityBadge: '🎁 REGALO DESBLOQUEADO • VALOR DE $49 GRATIS',
       reciprocityTitle: 'Kit Gratuito de Recuperación de Divisas',
@@ -687,6 +705,7 @@
       actionTellerScript: 'Gesprächsleitfaden',
       actionMailer: 'Versandumschlag',
       actionScanBill: 'Note Scannen',
+      actionAtmCashOut: 'Geldautomat-Auszahlung',
 
       lawAuthorityTitle: 'Offizielles Zentralbankgesetz & Aufsichtsbehörde',
       centralAuthorityLabel: 'Zentralbankbehörde:',
@@ -703,6 +722,11 @@
       tool3Desc: 'Erfassen Sie durch Feuer, Wasser oder Tresortrauma beschädigte Banknoten',
       tool4Title: 'Wasserzeichen & UV-Labor',
       tool4Desc: 'Durchlicht-Beleuchtung und 365-nm-Sicherheitsfilter',
+      tool5Title: 'Sofort-Auszahlung am Geldautomaten',
+      tool5Desc: 'Am Einzahlungsautomaten einzahlen und 100 % Nennwert sofort auszahlen lassen (Gute Seite zuerst)',
+      atmGoodSideBadge: 'WICHTIG: GUTE SEITE ZUERST EINFÜHREN',
+      atmGoodSideWarning: 'Hochgeschwindigkeitsrollen führen bei beschädigten Kanten zu Papierstau. Immer die gerade, unbeschädigte Kante zuerst einführen!',
+
 
       reciprocityBadge: '🎁 FREIGESCHALTET • $49 WERT KOSTENLOS',
       reciprocityTitle: 'Kostenloses Währungsbergungs-Set',
@@ -892,6 +916,7 @@
       actionTellerScript: 'Script Guichetier',
       actionMailer: 'Enveloppe',
       actionScanBill: 'Scanner le Billet',
+      actionAtmCashOut: 'Encaissement ATM',
 
       lawAuthorityTitle: 'Loi et Autorité Officielle de la Banque Centrale',
       centralAuthorityLabel: 'Autorité Centrale :',
@@ -908,6 +933,11 @@
       tool3Desc: 'Inventoriez des liasses endommagées par incendie, eau ou coffre-fort',
       tool4Title: 'Laboratoire Filigrane et UV',
       tool4Desc: 'Rétroéclairage du substrat et filtre spectral de sécurité 365 nm',
+      tool5Title: 'Encaissement Immédiat au Guichet ATM',
+      tool5Desc: 'Déposez dans un guichet avec dépôt pour toucher 100 % de la valeur faciale (Côté intact en premier)',
+      atmGoodSideBadge: 'AVIS CRITIQUE : CÔTÉ INTACT EN PREMIER',
+      atmGoodSideWarning: 'Les rouleaux haute vitesse bloquent les bords déchirés. Présentez toujours le bord droit et intact en premier !',
+
 
       reciprocityBadge: '🎁 CADEAU DÉVERROUILLÉ • VALEUR DE 49 $ GRATUITE',
       reciprocityTitle: 'Kit Gratuit de Récupération de Billets',
@@ -1097,6 +1127,7 @@
       actionTellerScript: '対話スクリプト',
       actionMailer: '郵送キット',
       actionScanBill: '紙幣を測定',
+      actionAtmCashOut: 'ATM現金化',
 
       lawAuthorityTitle: '公式中央銀行法令および管轄機関',
       centralAuthorityLabel: '管轄中央銀行:',
@@ -1113,6 +1144,11 @@
       tool3Desc: '火災、水害、金庫破損で損傷した多量の現金を一括整理',
       tool4Title: '透かし＆紫外線鑑識ラボ',
       tool4Desc: '透過光バックライトと365nm紫外線による偽造・基材検証',
+      tool5Title: 'ATM即時現金化プロトコル',
+      tool5Desc: '入金対応ATMに投入して全額面を口座入金・即時現金化（良品側から先に挿入）',
+      atmGoodSideBadge: '重要必須：良品側から先に挿入',
+      atmGoodSideWarning: 'ATMの高速搬送ローラーは破れた端を巻き込み紙詰まりを起こします。必ず直線的で無傷な側から挿入してください！',
+
 
       reciprocityBadge: '🎁 無料特典 • 49ドル相当の救済キット',
       reciprocityTitle: '無料通貨引換申請キット',
@@ -1302,6 +1338,7 @@
       actionTellerScript: '柜员话术',
       actionMailer: '邮寄信封',
       actionScanBill: '扫描纸币',
+      actionAtmCashOut: 'ATM即时兑现',
 
       lawAuthorityTitle: '官方中央银行法典与主管机构',
       centralAuthorityLabel: '主管机构：',
@@ -1318,6 +1355,11 @@
       tool3Desc: '清点并编目因火灾、洪涝或保险柜损毁的整叠现金',
       tool4Title: '水印与荧光防伪暗室',
       tool4Desc: '透光背光照射与365纳米防伪纤维荧光检验',
+      tool5Title: 'ATM即时兑现流程',
+      tool5Desc: '在存取款一体机存入受损纸币并即刻全额提现（完好端先行插入）',
+      atmGoodSideBadge: '重要规范：完好端先行插入',
+      atmGoodSideWarning: 'ATM高速进钞滚轮极易因撕裂破角产生折叠卡钞。必须将平整、完好的边缘朝前放入存钞口！',
+
 
       reciprocityBadge: '🎁 免费权益 • 价值 49 美元兑换包',
       reciprocityTitle: '免费破损货币救济工具包',
