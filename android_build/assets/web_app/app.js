@@ -42,9 +42,21 @@
 
     updateToggleButton() {
       const btn = document.getElementById('btn-sound-toggle');
+      const iconSym = document.getElementById('sound-icon-symbol');
+      const statePill = document.getElementById('sound-state-pill');
+      if (iconSym) {
+        iconSym.textContent = this.muted ? '🔇' : '🔊';
+      }
+      if (statePill) {
+        statePill.textContent = this.muted ? 'OFF' : 'ON';
+        statePill.classList.toggle('on', !this.muted);
+      }
       if (btn) {
-        btn.textContent = this.muted ? '🔇' : '🔊';
+        if (!iconSym && !statePill) {
+          btn.textContent = this.muted ? '🔇' : '🔊';
+        }
         btn.title = this.muted ? 'Sound Muted (Click to Unmute)' : 'Sound Active (Click to Mute)';
+        btn.setAttribute('aria-pressed', String(!this.muted));
       }
     }
 
@@ -927,10 +939,14 @@
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initAmbientMotion();
+    if (ambientMotionEngine && state.currentTheme) {
+      ambientMotionEngine.setTheme(state.currentTheme);
+    }
     initNavigation();
     initCurrencyWorkflow();
     initLanguageSelector();
     initSoundToggle();
+    initMintyMascot();
     initFintechSummary();
     initReciprocity();
     initTactileChart();
@@ -963,70 +979,247 @@
   });
 
   // =========================================================================
-  // 6. THEME ENGINE (5 Live Themes)
+  // 6. THEME ENGINE (5 Live Themes + Dec 1–31 Secret Winter Treasury Theme)
   // =========================================================================
+  const ALL_THEME_CLASSES = [
+    'theme-obsidian-oled',
+    'theme-vault-emerald',
+    'theme-royal-gold',
+    'theme-cyber-mint',
+    'theme-clay-peach',
+    'theme-secret-christmas'
+  ];
+
+  const THEME_SURFACE_COLORS = {
+    'theme-obsidian-oled': '#0A0D10',
+    'theme-vault-emerald': '#051A12',
+    'theme-royal-gold': '#0B1221',
+    'theme-cyber-mint': '#06101B',
+    'theme-clay-peach': '#F7F3EC',
+    'theme-secret-christmas': '#06140F'
+  };
+
+  let holidayDateOverride = null;
+
+  function isHolidaySeason(dateOverride) {
+    const ref = dateOverride instanceof Date
+      ? dateOverride
+      : (holidayDateOverride instanceof Date ? holidayDateOverride : new Date());
+    const month = ref.getMonth(); // 11 = December
+    const day = ref.getDate();
+    return month === 11 && day >= 1 && day <= 31;
+  }
+
+  function refreshHolidayThemeVisibility() {
+    const activeHoliday = isHolidaySeason();
+    const xmasBtn = document.getElementById('btn-theme-christmas');
+    const xmasBadge = document.getElementById('badge-holiday-season');
+    if (xmasBtn) xmasBtn.style.display = activeHoliday ? '' : 'none';
+    if (xmasBadge) xmasBadge.style.display = activeHoliday ? 'inline-flex' : 'none';
+
+    if (!activeHoliday && state.currentTheme === 'theme-secret-christmas') {
+      applyTheme('theme-obsidian-oled', false);
+    }
+    return activeHoliday;
+  }
+
   function initTheme() {
-    const savedTheme = localStorage.getItem('mog_theme') || 'theme-clay-peach';
-    applyTheme(savedTheme);
+    const activeHoliday = refreshHolidayThemeVisibility();
+    let savedTheme = localStorage.getItem('mog_theme');
+
+    if (!savedTheme || !ALL_THEME_CLASSES.includes(savedTheme)) {
+      savedTheme = 'theme-obsidian-oled';
+    }
+
+    if (activeHoliday) {
+      const autoKey = `mog_xmas_auto_${new Date().getFullYear()}`;
+      if (!localStorage.getItem(autoKey)) {
+        savedTheme = 'theme-secret-christmas';
+        try { localStorage.setItem(autoKey, '1'); } catch (_) {}
+      }
+    } else if (savedTheme === 'theme-secret-christmas') {
+      savedTheme = 'theme-obsidian-oled';
+    }
+
+    applyTheme(savedTheme, false);
 
     const themeButtons = document.querySelectorAll('.theme-select-btn');
     themeButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const theme = btn.dataset.theme;
-        applyTheme(theme);
+        if (theme === 'theme-secret-christmas' && !isHolidaySeason()) return;
+        applyTheme(theme, true);
         audio.tap();
       });
     });
 
     const quickThemeBtn = document.getElementById('btn-theme-quick');
     if (quickThemeBtn) {
-      const themes = ['theme-clay-peach', 'theme-vault-emerald', 'theme-obsidian-oled', 'theme-royal-gold', 'theme-cyber-mint'];
       quickThemeBtn.addEventListener('click', () => {
+        const themes = ['theme-obsidian-oled', 'theme-vault-emerald', 'theme-royal-gold', 'theme-cyber-mint', 'theme-clay-peach'];
+        if (isHolidaySeason()) themes.push('theme-secret-christmas');
         const currentIndex = themes.indexOf(state.currentTheme);
         const nextIndex = (currentIndex + 1) % themes.length;
-        applyTheme(themes[nextIndex]);
+        applyTheme(themes[nextIndex], true);
         audio.tap();
       });
     }
   }
 
-  function applyTheme(themeName) {
-    document.body.className = themeName;
-    state.currentTheme = themeName;
-    localStorage.setItem('mog_theme', themeName);
+  function applyTheme(themeName, persist = true) {
+    let targetTheme = ALL_THEME_CLASSES.includes(themeName) ? themeName : 'theme-obsidian-oled';
+    if (targetTheme === 'theme-secret-christmas' && !isHolidaySeason()) {
+      targetTheme = 'theme-obsidian-oled';
+    }
+
+    ALL_THEME_CLASSES.forEach(cls => document.body.classList.remove(cls));
+    document.body.classList.add(targetTheme);
+    state.currentTheme = targetTheme;
+    if (persist) {
+      try { localStorage.setItem('mog_theme', targetTheme); } catch (_) {}
+    }
+
+    const surfaceBg = THEME_SURFACE_COLORS[targetTheme] || '#0A0D10';
+    document.documentElement.style.backgroundColor = surfaceBg;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', surfaceBg);
 
     const themeButtons = document.querySelectorAll('.theme-select-btn');
     themeButtons.forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.theme === themeName);
+      btn.classList.toggle('active', btn.dataset.theme === targetTheme);
     });
 
     if (ambientMotionEngine) {
-      ambientMotionEngine.setTheme(themeName);
+      ambientMotionEngine.setTheme(targetTheme);
+    }
+    if (window.MonumentMinty && typeof window.MonumentMinty.setTheme === 'function') {
+      window.MonumentMinty.setTheme(targetTheme);
     }
   }
+
   window.applyTheme = applyTheme;
+  window.isHolidaySeason = isHolidaySeason;
+  window.setHolidayDateOverride = function(dateStrOrNull) {
+    holidayDateOverride = dateStrOrNull ? new Date(dateStrOrNull) : null;
+    const active = refreshHolidayThemeVisibility();
+    if (active) {
+      applyTheme('theme-secret-christmas', false);
+    } else if (state.currentTheme === 'theme-secret-christmas') {
+      applyTheme('theme-obsidian-oled', false);
+    }
+    return active;
+  };
+  window.refreshHolidayTheme = refreshHolidayThemeVisibility;
 
   // =========================================================================
-  // 7. NAVIGATION & DRAWER SYSTEM
+  // 6B. MINTY CYBER-PIGGY MASCOT CONTROLLER (Behavior Controls Only)
   // =========================================================================
+  function initMintyMascot() {
+    if (!window.MonumentMinty) return;
+    window.MonumentMinty.init();
+    window.MonumentMinty.setTheme(state.currentTheme || 'theme-obsidian-oled');
+
+    const modeBtns = document.querySelectorAll('#minty-mode-switch [data-minty-mode]');
+    const areaBtns = document.querySelectorAll('#minty-roam-area-switch [data-roam-area]');
+    const areaWrap = document.getElementById('minty-roam-area-wrap');
+    const statusBadge = document.getElementById('badge-minty-status');
+    const hintEl = document.getElementById('minty-behavior-hint');
+    const headerWrap = document.getElementById('minty-header-wrap');
+
+    function syncMintyControlsUI() {
+      const mode = window.MonumentMinty.getMode();
+      const area = window.MonumentMinty.getRoamArea();
+
+      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mintyMode === mode));
+      areaBtns.forEach(b => b.classList.toggle('active', b.dataset.roamArea === area));
+      if (areaWrap) areaWrap.style.display = (mode === 'roaming') ? 'flex' : 'none';
+
+      if (statusBadge) {
+        statusBadge.textContent = mode === 'roaming' ? 'Roaming' : (mode === 'docked' ? 'Header' : 'Off');
+        statusBadge.classList.toggle('muted', mode === 'off');
+      }
+      if (hintEl) {
+        if (mode === 'roaming') {
+          hintEl.textContent = area === 'all'
+            ? 'Crawls edges & page in 3D • Sleeps when idle • Tap or drag anywhere'
+            : 'Patrols screen borders in 3D • Sleeps when idle • Tap or drag';
+        } else if (mode === 'docked') {
+          hintEl.textContent = 'Docked neatly in the header bar • Tap Minty anytime for vault status';
+        } else {
+          hintEl.textContent = 'Minty companion hidden • Switch back anytime';
+        }
+      }
+    }
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mintyMode;
+        window.MonumentMinty.setMode(mode);
+        syncMintyControlsUI();
+        audio.tap();
+      });
+    });
+
+    areaBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const area = btn.dataset.roamArea;
+        window.MonumentMinty.setRoamArea(area);
+        syncMintyControlsUI();
+        audio.tap();
+      });
+    });
+
+    if (headerWrap) {
+      const onHeaderTap = () => {
+        audio.tap();
+        window.MonumentMinty.celebrate();
+        const reg = CURRENCY_REGISTRY.find(c => c.code === state.activeCurrency) || CURRENCY_REGISTRY[0];
+        showToast(`Minty: ${reg.code} par-value redemption threshold (${reg.statutoryCode}) ready.`, 'info');
+      };
+      headerWrap.addEventListener('click', onHeaderTap);
+      headerWrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onHeaderTap();
+        }
+      });
+    }
+
+    syncMintyControlsUI();
+  }
+
+  // =========================================================================
+  // 7. NAVIGATION & DRAWER SYSTEM (Hoisted openDrawer / closeDrawer)
+  // =========================================================================
+  function openDrawer() {
+    const appDrawer = document.getElementById('app-drawer');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+    if (appDrawer) appDrawer.classList.add('active');
+    if (drawerOverlay) drawerOverlay.classList.add('active');
+    if (window.MonumentMinty && typeof window.MonumentMinty.checkAutoDodge === 'function') {
+      window.MonumentMinty.checkAutoDodge();
+    }
+    audio.tap();
+  }
+
+  function closeDrawer() {
+    const appDrawer = document.getElementById('app-drawer');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+    if (appDrawer) appDrawer.classList.remove('active');
+    if (drawerOverlay) drawerOverlay.classList.remove('active');
+    if (window.MonumentMinty && typeof window.MonumentMinty.checkAutoDodge === 'function') {
+      window.MonumentMinty.checkAutoDodge();
+    }
+  }
+  window.openDrawer = openDrawer;
+  window.closeDrawer = closeDrawer;
+
   function initNavigation() {
     // Drawer Elements
     const drawerOpenBtn = document.getElementById('btn-drawer-open');
     const drawerCloseBtn = document.getElementById('btn-drawer-close');
     const drawerOverlay = document.getElementById('drawer-overlay');
-    const appDrawer = document.getElementById('app-drawer');
     const pillQuickMenu = document.getElementById('pill-quick-menu');
-
-    function openDrawer() {
-      if (appDrawer) appDrawer.classList.add('active');
-      if (drawerOverlay) drawerOverlay.classList.add('active');
-      audio.tap();
-    }
-
-    function closeDrawer() {
-      if (appDrawer) appDrawer.classList.remove('active');
-      if (drawerOverlay) drawerOverlay.classList.remove('active');
-    }
 
     if (drawerOpenBtn) drawerOpenBtn.addEventListener('click', openDrawer);
     if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
@@ -1160,6 +1353,7 @@
     const btnCrown = document.getElementById('btn-pro-crown');
     if (btnCrown) {
       btnCrown.addEventListener('click', () => {
+        closeDrawer();
         audio.successChord();
         showToast('Monument of Greed Pro: Statutory Banking Compliance System active.', 'success');
       });
@@ -1463,6 +1657,16 @@
     // If entering 100-grid tab, sync aspect ratio
     if (tabId === 'tab-grid') {
       updateGridAspectBox();
+    }
+
+    // Resume interactive currency orbs animation when returning to Home
+    if (tabId === 'tab-home' && typeof window.resumeBouncingDish === 'function') {
+      window.resumeBouncingDish();
+    }
+
+    // Refresh Minty dodge / safe keep-out bounds across tabs
+    if (window.MonumentMinty && typeof window.MonumentMinty.checkAutoDodge === 'function') {
+      window.MonumentMinty.checkAutoDodge();
     }
   }
 
@@ -1928,7 +2132,7 @@
 
   function startCameraStream() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      alert('Camera access is not supported by your browser environment. You can upload a photo of the damaged note or use the Sample Bill button.');
+      showToast('Camera unavailable in this environment. Use Upload Photo or Sample Bill.', 'error');
       return;
     }
 
@@ -1959,7 +2163,7 @@
         console.warn('Camera stream error:', err);
         const statusText = document.getElementById('scanner-status-text');
         if (statusText) statusText.textContent = 'CAMERA UNAVAILABLE — USE UPLOAD';
-        alert('Could not start camera (' + err.message + '). Please use the Upload Photo button or test with the Sample Bill.');
+        showToast('Could not start camera (' + err.message + '). Use Upload Photo or Sample Bill.', 'error');
       });
   }
 
@@ -3091,6 +3295,10 @@
       update3DShowcase();
     }
 
+    if (window.MonumentMinty && typeof window.MonumentMinty.setSurvivalStatus === 'function') {
+      window.MonumentMinty.setSurvivalStatus(percent, passed);
+    }
+
     if (typeof window.provideVoiceGuidance === 'function') {
       window.provideVoiceGuidance(state.scanner.detected, percent, reg.code);
     }
@@ -3496,16 +3704,24 @@
     }
 
     if (btnClear) {
+      let pendingClearTs = 0;
       btnClear.addEventListener('click', () => {
         if (state.batchNotes.length === 0) return;
-        if (confirm('Clear all items from this package manifest?')) {
-          state.batchNotes = [];
-          renderPackageManifest();
-          if (typeof updateTactileChartData === 'function') {
-            updateTactileChartData();
-          }
+        const now = Date.now();
+        if (now - pendingClearTs > 3500) {
+          pendingClearTs = now;
+          showToast('Tap Clear again within 3s to empty this package manifest.', 'info');
           audio.tap();
+          return;
         }
+        pendingClearTs = 0;
+        state.batchNotes = [];
+        renderPackageManifest();
+        if (typeof updateTactileChartData === 'function') {
+          updateTactileChartData();
+        }
+        audio.tap();
+        showToast('Package manifest cleared.', 'success');
       });
     }
 
@@ -5193,6 +5409,10 @@ ${xrefOffset}
     const base64Pdf = btoa(binary);
     const filename = `Monument_Claim_${refId}.pdf`;
 
+    if (window.MonumentMinty && typeof window.MonumentMinty.celebrate === 'function') {
+      window.MonumentMinty.celebrate('PDF Dossier Ready! 📄');
+    }
+
     if (action === 'save') {
       if (window.AndroidBridge && typeof window.AndroidBridge.savePdfToStorage === 'function') {
         const saved = window.AndroidBridge.savePdfToStorage(base64Pdf, filename);
@@ -5208,9 +5428,7 @@ ${xrefOffset}
       a.click();
       document.body.removeChild(a);
       setTimeout(() => { URL.revokeObjectURL(blobUrl); }, 10000);
-      if (window.AndroidBridge && typeof window.AndroidBridge.showToast === 'function') {
-        window.AndroidBridge.showToast('📄 Courtroom PDF Dossier Downloaded');
-      }
+      showToast('Courtroom PDF Dossier Downloaded', 'success');
     } else if (action === 'share') {
       if (window.AndroidBridge && typeof window.AndroidBridge.sharePdf === 'function') {
         window.AndroidBridge.sharePdf(base64Pdf, filename);
@@ -5720,9 +5938,10 @@ ${xrefOffset}
     saveVaultClaims(claims);
 
     audio.successChord();
-    if (window.AndroidBridge && typeof window.AndroidBridge.showToast === 'function') {
-      window.AndroidBridge.showToast('💼 Claim successfully saved to My Salvage Vault!');
+    if (window.MonumentMinty && typeof window.MonumentMinty.celebrate === 'function') {
+      window.MonumentMinty.celebrate('Saved to Vault! 💼');
     }
+    showToast('Claim successfully saved to My Salvage Vault!', 'success');
 
     switchTab('tab-vault');
     renderVaultClaims('all');
@@ -5792,7 +6011,7 @@ ${xrefOffset}
             const imported = JSON.parse(event.target.result);
             const importList = Array.isArray(imported) ? imported : (imported.claims || []);
             if (!Array.isArray(importList) || importList.length === 0) {
-              alert('Invalid or empty JSON backup file.');
+              showToast('Invalid or empty JSON backup file.', 'error');
               return;
             }
             const existing = getVaultClaims();
@@ -5810,9 +6029,9 @@ ${xrefOffset}
             saveVaultClaims(existing);
             renderVaultClaims('all');
             audio.successChord();
-            alert(`Successfully restored ${addedCount} claims into your Salvage Vault!`);
+            showToast(`Restored ${addedCount} claim${addedCount === 1 ? '' : 's'} into your Salvage Vault.`, 'success');
           } catch (err) {
-            alert('Error parsing JSON backup file: ' + err.message);
+            showToast('Error parsing JSON backup file: ' + err.message, 'error');
           }
         };
         reader.readAsText(file);
@@ -5887,7 +6106,7 @@ ${xrefOffset}
     const claims = getVaultClaims();
     if (!claims || claims.length === 0) {
       if (!returnStringOnly) {
-        alert('Your Salvage Vault has no claims to export. Add claims first.');
+        showToast('Your Salvage Vault has no claims to export. Add claims first.', 'error');
       }
       return null;
     }
@@ -6493,10 +6712,17 @@ ${xrefOffset}
 
     resize() {
       if (!this.canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      this.dpr = dpr;
       this.width = window.innerWidth;
       this.height = window.innerHeight;
-      this.canvas.width = this.width;
-      this.canvas.height = this.height;
+      this.canvas.width = Math.round(this.width * dpr);
+      this.canvas.height = Math.round(this.height * dpr);
+      this.canvas.style.width = this.width + 'px';
+      this.canvas.style.height = this.height + 'px';
+      if (this.ctx) {
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     }
 
     setTheme(newTheme) {
@@ -6506,21 +6732,23 @@ ${xrefOffset}
 
     initParticles() {
       this.particles = [];
-      const count = this.width < 480 ? 30 : 50;
+      const isChristmas = this.currentTheme === 'theme-secret-christmas';
+      const count = isChristmas ? (this.width < 480 ? 34 : 52) : (this.width < 480 ? 28 : 46);
 
       for (let i = 0; i < count; i++) {
         this.particles.push({
           x: Math.random() * this.width,
           y: Math.random() * this.height,
-          radius: Math.random() * 2.5 + 1.2,
-          baseRadius: Math.random() * 2.5 + 1.2,
+          radius: Math.random() * 2.2 + 1.1,
+          baseRadius: Math.random() * 2.2 + 1.1,
           vx: (Math.random() - 0.5) * 0.4,
-          vy: - (Math.random() * 0.5 + 0.2), // gentle upward float
+          vy: -(Math.random() * 0.48 + 0.18),
           alpha: Math.random() * 0.5 + 0.25,
           phase: Math.random() * Math.PI * 2,
           pulseSpeed: Math.random() * 0.02 + 0.01,
           rot: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.03
+          rotSpeed: (Math.random() - 0.5) * 0.03,
+          isGoldStar: isChristmas && (i % 5 === 0)
         });
       }
     }
@@ -6553,16 +6781,21 @@ ${xrefOffset}
     draw() {
       const ctx = this.ctx;
       if (!ctx) return;
+      const dpr = this.dpr || 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, this.width, this.height);
 
-      if (this.currentTheme === 'theme-obsidian-oled') {
-        // High-contrast Obsidian Slate: Warm Floating Amber Embers & Tactile Sparks (Photo 3)
+      if (this.currentTheme === 'theme-secret-christmas') {
+        // Dec 1–31 Winter Treasury: Gentle Falling Snowflakes & Champagne-Gold Micro-Stars
+        this.drawWinterSnow(ctx);
+      } else if (this.currentTheme === 'theme-obsidian-oled') {
+        // Obsidian Treasury Dark: Subtle Champagne-Gold & Emerald Dust Motes
         this.drawObsidianEmbers(ctx);
       } else if (this.currentTheme === 'theme-vault-emerald') {
         // Central Bank Intaglio: Weaving Guilloche Security Sine Curves
         this.drawVaultGuilloche(ctx);
       } else if (this.currentTheme === 'theme-clay-peach') {
-        // Soft & Approachable: Gentle Breathing Warm Clay/Peach Bokeh Orbs
+        // Warm Clay Light: Gentle Breathing Warm Champagne/Amber Bokeh Orbs
         this.drawClayBokeh(ctx);
       } else if (this.currentTheme === 'theme-royal-gold') {
         // Imperial Treasury: Shimmering Gold Flakes & Micro-Bullion Shimmer
@@ -6573,20 +6806,63 @@ ${xrefOffset}
       }
     }
 
+    drawWinterSnow(ctx) {
+      for (let p of this.particles) {
+        // Gentle downward snow drift with soft breeze
+        p.y += Math.max(0.28, Math.abs(p.vy) * 1.15);
+        p.x += Math.sin(this.time * 0.75 + p.phase) * 0.42 + p.vx * 0.35;
+
+        if (p.y > this.height + 12) {
+          p.y = -10;
+          p.x = Math.random() * this.width;
+        }
+        if (p.x < -12) p.x = this.width + 12;
+        if (p.x > this.width + 12) p.x = -12;
+
+        const twinkle = 0.55 + 0.45 * Math.sin(this.time * 2.2 + p.phase);
+        if (p.isGoldStar) {
+          const r = Math.max(1.5, p.radius * 1.45);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(this.time * 0.35 + p.phase);
+          ctx.fillStyle = `rgba(240, 201, 115, ${(p.alpha * 0.85 * twinkle).toFixed(3)})`;
+          ctx.beginPath();
+          for (let k = 0; k < 4; k++) {
+            const ang = (k * Math.PI) / 2;
+            ctx.lineTo(Math.cos(ang) * r * 1.6, Math.sin(ang) * r * 1.6);
+            ctx.lineTo(Math.cos(ang + Math.PI / 4) * r * 0.42, Math.sin(ang + Math.PI / 4) * r * 0.42);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        } else {
+          const rad = Math.max(0.8, p.radius * 1.35);
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 1.9);
+          grad.addColorStop(0, `rgba(248, 250, 252, ${(p.alpha * 0.72 * twinkle).toFixed(3)})`);
+          grad.addColorStop(0.55, `rgba(218, 240, 232, ${(p.alpha * 0.32 * twinkle).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(218, 240, 232, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(0.5, rad * 1.9), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
     drawObsidianEmbers(ctx) {
       for (let p of this.particles) {
-        p.y += p.vy;
-        p.x += Math.sin(this.time + p.phase) * 0.35 + p.vx;
+        p.y += p.vy * 0.72;
+        p.x += Math.sin(this.time + p.phase) * 0.3 + p.vx * 0.8;
 
         // Pointer repulsion / tactile reaction
         const dx = p.x - this.pointerX;
         const dy = p.y - this.pointerY;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 120 && dist > 0) {
-          const force = (120 - dist) / 120;
-          p.x += (dx / dist) * force * 2.5;
-          p.y += (dy / dist) * force * 2.5;
-          p.alpha = Math.min(1.0, p.alpha + 0.03);
+        if (dist < 110 && dist > 0) {
+          const force = (110 - dist) / 110;
+          p.x += (dx / dist) * force * 2.2;
+          p.y += (dy / dist) * force * 2.2;
+          p.alpha = Math.min(0.85, p.alpha + 0.02);
         }
 
         if (p.y < -10) {
@@ -6594,18 +6870,26 @@ ${xrefOffset}
           p.x = Math.random() * this.width;
         }
 
-        const pulse = 0.5 + 0.5 * Math.sin(this.time * 2 + p.phase);
-        const curAlpha = p.alpha * (0.6 + 0.4 * pulse);
+        const pulse = 0.5 + 0.5 * Math.sin(this.time * 1.8 + p.phase);
+        const curAlpha = p.alpha * (0.42 + 0.35 * pulse);
+        const rad = Math.max(0.5, p.radius * 2.4);
 
-        // Glowing warm amber ember
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 2.8);
-        grad.addColorStop(0, `rgba(251, 146, 60, ${curAlpha})`);
-        grad.addColorStop(0.4, `rgba(234, 88, 12, ${curAlpha * 0.7})`);
-        grad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+        // Subtle champagne-gold & emerald treasury motes
+        const isEmerald = p.phase > Math.PI * 1.35;
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+        if (isEmerald) {
+          grad.addColorStop(0, `rgba(56, 227, 154, ${(curAlpha * 0.75).toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(22, 128, 86, ${(curAlpha * 0.35).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(22, 128, 86, 0)');
+        } else {
+          grad.addColorStop(0, `rgba(230, 199, 138, ${(curAlpha * 0.85).toFixed(3)})`);
+          grad.addColorStop(0.45, `rgba(200, 158, 76, ${(curAlpha * 0.35).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(200, 158, 76, 0)');
+        }
 
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * 2.8, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -6641,7 +6925,7 @@ ${xrefOffset}
 
         ctx.fillStyle = `rgba(52, 211, 153, ${p.alpha * 0.45})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * 0.9, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, Math.max(0.5, p.radius * 0.9), 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -6654,7 +6938,7 @@ ${xrefOffset}
         if (p.y < -30) p.y = this.height + 30;
 
         const pulse = 1.0 + 0.3 * Math.sin(this.time + p.phase);
-        const rad = p.radius * 3.5 * pulse;
+        const rad = Math.max(0.5, p.radius * 3.5 * pulse);
 
         const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
         grad.addColorStop(0, `rgba(224, 122, 95, ${p.alpha * 0.22})`);
@@ -6701,7 +6985,7 @@ ${xrefOffset}
 
         ctx.fillStyle = 'rgba(6, 182, 212, 0.4)';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * 0.8, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, Math.max(0.5, p.radius * 0.8), 0, Math.PI * 2);
         ctx.fill();
 
         // Connect nearby nodes
@@ -7057,6 +7341,7 @@ ${xrefOffset}
   function initLanguageSelector() {
     const btnTopLang = document.getElementById('btn-lang-selector');
     const btnDrawerLang = document.getElementById('drawer-btn-lang');
+    const drawerLangSelect = document.getElementById('drawer-lang-select');
     const modal = document.getElementById('modal-language-picker');
     const btnClose = document.getElementById('btn-close-language-modal');
     const langBtns = document.querySelectorAll('.lang-option-btn');
@@ -7073,6 +7358,9 @@ ${xrefOffset}
       if (topCode) topCode.textContent = lObj.code.toUpperCase();
       if (drawerFlag) drawerFlag.textContent = lObj.flag;
       if (drawerName) drawerName.textContent = lObj.name;
+      if (drawerLangSelect && drawerLangSelect.value !== lang) {
+        drawerLangSelect.value = lang;
+      }
 
       langBtns.forEach(btn => {
         const isSel = btn.dataset.lang === lang;
@@ -7100,11 +7388,18 @@ ${xrefOffset}
     if (btnTopLang) btnTopLang.addEventListener('click', openLangModal);
     if (btnDrawerLang) {
       btnDrawerLang.addEventListener('click', () => {
-        const drawer = document.getElementById('app-drawer');
-        const overlay = document.getElementById('drawer-overlay');
-        if (drawer) drawer.classList.remove('open');
-        if (overlay) overlay.classList.remove('open');
+        closeDrawer();
         openLangModal();
+      });
+    }
+    if (drawerLangSelect) {
+      drawerLangSelect.addEventListener('change', (e) => {
+        const lang = e.target.value;
+        if (window.i18n && lang) {
+          window.i18n.setLanguage(lang);
+          syncLanguageUI(lang);
+          audio.tap();
+        }
       });
     }
     if (btnClose) btnClose.addEventListener('click', () => {
@@ -7140,7 +7435,7 @@ ${xrefOffset}
         const reg = CURRENCY_REGISTRY.find(c => c.code === state.activeCurrency) || CURRENCY_REGISTRY[0];
         const loc = (typeof window.getLocalizedCurrency === 'function') ? window.getLocalizedCurrency(reg.code, lang) : reg;
         const wfName = document.getElementById('workflow-currency-name');
-        if (wfName) wfName.textContent = `${loc.country || reg.country} — ${loc.name || reg.name} (${reg.symbol} ${reg.code})`;
+        if (wfName) wfName.textContent = `${loc.name || reg.name} (${reg.symbol} ${reg.code})`;
         const wfRule = document.getElementById('workflow-simple-rule');
         if (wfRule) {
           wfRule.textContent = window.i18n.t('consumerRuleText', { name: loc.name || reg.name, authority: loc.authority || reg.authority });
@@ -7190,9 +7485,11 @@ ${xrefOffset}
         if (sheetNarrative) sheetNarrative.textContent = window.i18n.t('defaultNarrative');
       }
 
-      // Update sworn destruction affidavit declaration
-      const affDecl = document.getElementById('affidavit-legal-declaration');
-      if (affDecl) affDecl.textContent = window.i18n.t('declarationAffirmation');
+      // Update sworn destruction affidavit preview text cleanly
+      const affText = document.getElementById('affidavit-generated-text');
+      if (affText && typeof updateAffidavitPreview === 'function') {
+        updateAffidavitPreview();
+      }
     });
 
     // Initial sync
@@ -7235,7 +7532,7 @@ ${xrefOffset}
     const curLang = (window.i18n && typeof window.i18n.getLanguage === 'function') ? window.i18n.getLanguage() : 'en';
     const loc = (typeof window.getLocalizedCurrency === 'function') ? window.getLocalizedCurrency(reg.code, curLang) : reg;
     if (wfFlag) wfFlag.textContent = reg.flag;
-    if (wfName) wfName.textContent = `${loc.country || reg.country} — ${loc.name || reg.name} (${reg.symbol} ${reg.code})`;
+    if (wfName) wfName.textContent = `${loc.name || reg.name} (${reg.symbol} ${reg.code})`;
     if (wfRule) {
       if (window.i18n) {
         wfRule.textContent = window.i18n.t('consumerRuleText', { name: loc.name || reg.name, authority: loc.authority || reg.authority });
@@ -7265,7 +7562,16 @@ ${xrefOffset}
     if (freeVal) freeVal.textContent = def.freeClaim;
 
     const giftTitle = document.querySelector('.reciprocity-title');
-    if (giftTitle) giftTitle.textContent = `Free ${reg.name} Recovery Kit`;
+    if (giftTitle) {
+      if (window.i18n && typeof window.i18n.t === 'function') {
+        const localizedKit = window.i18n.t('reciprocityTitle');
+        giftTitle.textContent = (localizedKit && localizedKit !== 'reciprocityTitle')
+          ? localizedKit
+          : `Free ${loc.name || reg.name} Recovery Kit`;
+      } else {
+        giftTitle.textContent = `Free ${reg.name} Recovery Kit`;
+      }
+    }
     const quoteBox = document.querySelector('.statutory-quote-box');
     if (quoteBox) quoteBox.textContent = `"${reg.talkTrack}"`;
     const mailerPreview = document.querySelector('.mailer-address-preview');
@@ -7970,7 +8276,7 @@ physical surface intact qualify for 100% legal face-value reimbursement.
   }
 
   // =========================================================================
-  // 17. INTERACTIVE CRAZY BOUNCING CURRENCY DISH (2D Physics Engine)
+  // 17. INTERACTIVE BOUNCING CURRENCY VAULT DIAL (2D Physics Engine)
   // =========================================================================
   function initInteractiveBouncingDish() {
     const dish = document.getElementById('tactile-tray-dish');
@@ -7981,74 +8287,82 @@ physical surface intact qualify for 100% legal face-value reimbursement.
     const tapWave = document.getElementById('dish-tap-wave');
     if (!tokenContainer || tokenEls.length === 0) return;
 
-    const CENTER_X = 52;
-    const CENTER_Y = 52;
-    const R_LIMIT = 36; // boundary radius in px inside the 104px circular dish
+    function getDishMetrics() {
+      const w = dish.clientWidth || 152;
+      const h = dish.clientHeight || 152;
+      const cx = w / 2;
+      const cy = h / 2;
+      const rLimit = Math.max(36, Math.min(cx, cy) - 16);
+      return { cx, cy, rLimit };
+    }
 
-    // Initialize 2D physics state for each currency symbol bubble
+    const initM = getDishMetrics();
+
+    // Initialize 2D physics state for each currency coin orb around the vault perimeter
     const tokens = Array.from(tokenEls).map((el, i) => {
       const isHero = el.classList.contains('hero-token') || i === 0;
-      const angle = (i / tokenEls.length) * Math.PI * 2;
-      const dist = isHero ? 0 : (16 + (i % 2) * 10);
+      const angle = (i / tokenEls.length) * Math.PI * 2 - Math.PI / 2;
+      const ringDist = Math.min(initM.rLimit - 4, Math.max(36, initM.rLimit * 0.82));
       return {
         el,
         isHero,
-        x: CENTER_X + Math.cos(angle) * dist,
-        y: CENTER_Y + Math.sin(angle) * dist - 4,
-        vx: (Math.random() - 0.5) * 1.2,
-        vy: (Math.random() - 0.5) * 1.2,
-        rot: (Math.random() - 0.5) * 20,
-        vrot: (Math.random() - 0.5) * 2,
+        x: initM.cx + Math.cos(angle) * ringDist,
+        y: initM.cy + Math.sin(angle) * ringDist,
+        vx: -Math.sin(angle) * 0.55 + (Math.random() - 0.5) * 0.4,
+        vy: Math.cos(angle) * 0.55 + (Math.random() - 0.5) * 0.4,
+        rot: (Math.random() - 0.5) * 18,
+        vrot: (Math.random() - 0.5) * 1.4,
         scale: 1.0,
-        radius: isHero ? 13.5 : 11.5,
-        phase: i * 1.15
+        radius: isHero ? 14 : 12,
+        phase: i * 1.05
       };
     });
 
     let isPointerActive = false;
-    let pointerX = CENTER_X;
-    let pointerY = CENTER_Y;
+    let pointerX = initM.cx;
+    let pointerY = initM.cy;
+    let burstUntil = 0;
 
     function triggerCrazyBounce(originX, originY) {
+      const m = getDishMetrics();
+      const ox = typeof originX === 'number' ? originX : m.cx;
+      const oy = typeof originY === 'number' ? originY : m.cy;
+      burstUntil = performance.now() + 950;
+
       audio.tap();
       if (navigator.vibrate) {
-        try { navigator.vibrate(25); } catch (_) {}
+        try { navigator.vibrate(22); } catch (_) {}
       }
 
-      // Tap wave pulse
       if (tapWave) {
-        tapWave.style.left = `${originX || CENTER_X}px`;
-        tapWave.style.top = `${originY || CENTER_Y}px`;
+        tapWave.style.left = `${ox}px`;
+        tapWave.style.top = `${oy}px`;
         tapWave.classList.remove('active');
-        void tapWave.offsetWidth; // re-trigger animation
+        void tapWave.offsetWidth;
         tapWave.classList.add('active');
       }
 
-      // Tactile dish scale bounce
       dish.classList.add('pressed');
       setTimeout(() => dish.classList.remove('pressed'), 160);
 
-      // Launch all currency symbols with energetic radial velocities!
       tokens.forEach(t => {
-        const dx = t.x - (originX || CENTER_X);
-        const dy = t.y - (originY || CENTER_Y);
+        const dx = t.x - ox;
+        const dy = t.y - oy;
         let angle = Math.atan2(dy, dx);
         if (Math.abs(dx) < 2 && Math.abs(dy) < 2) {
           angle = Math.random() * Math.PI * 2;
         } else {
-          angle += (Math.random() - 0.5) * 0.9;
+          angle += (Math.random() - 0.5) * 0.85;
         }
-
-        const speed = 4.2 + Math.random() * 4.2; // Smooth dynamic spring burst
+        const speed = 4.0 + Math.random() * 4.0;
         t.vx = Math.cos(angle) * speed;
         t.vy = Math.sin(angle) * speed;
-        t.vrot = (Math.random() - 0.5) * 35; // Smooth spin
-        t.scale = 1.2;
-        setTimeout(() => { t.scale = 1.0; }, 240);
+        t.vrot = (Math.random() - 0.5) * 28;
+        t.scale = 1.18;
+        setTimeout(() => { t.scale = 1.0; }, 220);
       });
 
-      // Spawn golden sparkles
-      spawnDishSparkles(originX || CENTER_X, originY || CENTER_Y);
+      spawnDishSparkles(ox, oy);
     }
 
     function spawnDishSparkles(cx, cy) {
@@ -8057,7 +8371,7 @@ physical surface intact qualify for 100% legal face-value reimbursement.
         sp.className = 'dish-sparkle';
         dish.appendChild(sp);
         const angle = Math.random() * Math.PI * 2;
-        const dist = 8 + Math.random() * 26;
+        const dist = 12 + Math.random() * 34;
         const targetX = cx + Math.cos(angle) * dist;
         const targetY = cy + Math.sin(angle) * dist;
         sp.style.left = `${cx}px`;
@@ -8084,7 +8398,6 @@ physical surface intact qualify for 100% legal face-value reimbursement.
       }
     }
 
-    // Tap, click, and touch interactions
     dish.addEventListener('pointerdown', (e) => {
       const rect = dish.getBoundingClientRect();
       pointerX = e.clientX - rect.left;
@@ -8098,14 +8411,14 @@ physical surface intact qualify for 100% legal face-value reimbursement.
       const rect = dish.getBoundingClientRect();
       pointerX = e.clientX - rect.left;
       pointerY = e.clientY - rect.top;
+      burstUntil = performance.now() + 650;
 
-      // Swirl adjacent tokens
       tokens.forEach(t => {
         const dist = Math.hypot(t.x - pointerX, t.y - pointerY);
-        if (dist < 26) {
+        if (dist < 32) {
           const pushAngle = Math.atan2(t.y - pointerY, t.x - pointerX);
-          t.vx += Math.cos(pushAngle) * 3.2;
-          t.vy += Math.sin(pushAngle) * 3.2;
+          t.vx += Math.cos(pushAngle) * 3.0;
+          t.vy += Math.sin(pushAngle) * 3.0;
           t.vrot += (Math.random() - 0.5) * 10;
         }
       });
@@ -8114,76 +8427,85 @@ physical surface intact qualify for 100% legal face-value reimbursement.
     window.addEventListener('pointerup', () => { isPointerActive = false; });
     window.addEventListener('pointercancel', () => { isPointerActive = false; });
 
-    // Keyboard support for accessibility
     dish.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        triggerCrazyBounce(CENTER_X, CENTER_Y);
+        const m = getDishMetrics();
+        triggerCrazyBounce(m.cx, m.cy);
       }
     });
 
-    // Continuous 60fps 2D physics animation loop with liquid buoyancy
+    // Continuous 60fps 2D physics loop — pauses cleanly when Home tab is hidden
     let lastTime = performance.now();
     let physicsAnimId = null;
+
+    function isHomeVisible() {
+      if (document.hidden) return false;
+      const homePane = document.getElementById('tab-home');
+      return !homePane || homePane.classList.contains('active');
+    }
+
     function updatePhysics() {
-      if (document.hidden) {
+      if (!isHomeVisible()) {
         physicsAnimId = null;
         return;
       }
+
+      const m = getDishMetrics();
       const now = performance.now();
       const dt = Math.min((now - lastTime) / 16.67, 2.0);
       lastTime = now;
-      const tSec = now * 0.0018;
+      const tSec = now * 0.0014;
+      const isIdleOrbit = now > burstUntil;
 
       tokens.forEach((t, i) => {
-        // Speed cap to prevent quantum tunneling over boundaries
         const vMag = Math.hypot(t.vx, t.vy);
-        if (vMag > 5.2) {
-          t.vx = (t.vx / vMag) * 5.2;
-          t.vy = (t.vy / vMag) * 5.2;
+        if (vMag > 5.4) {
+          t.vx = (t.vx / vMag) * 5.4;
+          t.vy = (t.vy / vMag) * 5.4;
         }
 
-        // Organic gentle floating buoyancy
-        t.vx += Math.sin(tSec + t.phase) * 0.04 * dt;
-        t.vy += Math.cos(tSec * 1.1 + t.phase) * 0.04 * dt;
+        // Gentle orbital buoyancy keeping currency orbs luminous & dynamic inside the emerald dial
+        const dxC = t.x - m.cx;
+        const dyC = t.y - m.cy;
+        const distC = Math.hypot(dxC, dyC) || 0.001;
+        const tangX = -dyC / distC;
+        const tangY = dxC / distC;
+
+        t.vx += (tangX * 0.018 + Math.sin(tSec + t.phase) * 0.032) * dt;
+        t.vy += (tangY * 0.018 + Math.cos(tSec * 1.1 + t.phase) * 0.032) * dt;
+
+        // Soft center-keepout when idle so the 100% editorial readout stays crisp
+        if (isIdleOrbit && distC < 38) {
+          const pushOut = ((38 - distC) / 38) * 0.16 * dt;
+          t.vx += (dxC / distC) * pushOut;
+          t.vy += (dyC / distC) * pushOut;
+        }
 
         t.x += t.vx * dt;
         t.y += t.vy * dt;
         t.rot += t.vrot * dt;
 
-        // Damping / friction
-        t.vx *= Math.pow(0.965, dt);
-        t.vy *= Math.pow(0.965, dt);
+        t.vx *= Math.pow(0.97, dt);
+        t.vy *= Math.pow(0.97, dt);
         t.vrot *= Math.pow(0.95, dt);
 
-        // Circular boundary elastic reflection
-        const dx = t.x - CENTER_X;
-        const dy = t.y - CENTER_Y;
+        // Circular vault rim elastic reflection
+        const dx = t.x - m.cx;
+        const dy = t.y - m.cy;
         const dist = Math.hypot(dx, dy);
-        const maxR = R_LIMIT - (t.radius - 11.5);
+        const maxR = Math.max(24, m.rLimit - (t.radius - 12));
         if (dist > maxR && dist > 0.001) {
           const nx = dx / dist;
           const ny = dy / dist;
           const dot = t.vx * nx + t.vy * ny;
           if (dot > 0) {
-            t.vx -= 1.8 * dot * nx;
-            t.vy -= 1.8 * dot * ny;
-            t.vrot = (Math.random() - 0.5) * 15;
+            t.vx -= 1.78 * dot * nx;
+            t.vy -= 1.78 * dot * ny;
+            t.vrot = (Math.random() - 0.5) * 14;
           }
-          t.x = CENTER_X + nx * maxR;
-          t.y = CENTER_Y + ny * maxR;
-        }
-
-        // Avoid sinking behind bottom label (y <= 69)
-        if (t.y > 69) {
-          t.y = 69;
-          if (t.vy > 0) t.vy = -Math.abs(t.vy) * 0.75;
-        }
-
-        // Avoid clipping top rim (y >= 22)
-        if (t.y < 22) {
-          t.y = 22;
-          if (t.vy < 0) t.vy = Math.abs(t.vy) * 0.75;
+          t.x = m.cx + nx * maxR;
+          t.y = m.cy + ny * maxR;
         }
 
         // Token-to-token elastic collision
@@ -8192,7 +8514,7 @@ physical surface intact qualify for 100% legal face-value reimbursement.
           const sepX = other.x - t.x;
           const sepY = other.y - t.y;
           const sepDist = Math.hypot(sepX, sepY);
-          const minDist = t.radius + other.radius + 1.5;
+          const minDist = t.radius + other.radius + 2.5;
           if (sepDist < minDist && sepDist > 0.01) {
             const snx = sepX / sepDist;
             const sny = sepY / sepDist;
@@ -8214,14 +8536,12 @@ physical surface intact qualify for 100% legal face-value reimbursement.
           }
         }
 
-        // Final strict containment clamp
-        const postDist = Math.hypot(t.x - CENTER_X, t.y - CENTER_Y);
+        // Strict circular containment clamp
+        const postDist = Math.hypot(t.x - m.cx, t.y - m.cy);
         if (postDist > maxR && postDist > 0.001) {
-          t.x = CENTER_X + ((t.x - CENTER_X) / postDist) * maxR;
-          t.y = CENTER_Y + ((t.y - CENTER_Y) / postDist) * maxR;
+          t.x = m.cx + ((t.x - m.cx) / postDist) * maxR;
+          t.y = m.cy + ((t.y - m.cy) / postDist) * maxR;
         }
-        if (t.y < 22) t.y = 22;
-        if (t.y > 69) t.y = 69;
 
         t.el.style.transform = `translate3d(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${t.rot.toFixed(1)}deg) scale(${t.scale})`;
       });
@@ -8229,13 +8549,18 @@ physical surface intact qualify for 100% legal face-value reimbursement.
       physicsAnimId = requestAnimationFrame(updatePhysics);
     }
 
-    physicsAnimId = requestAnimationFrame(updatePhysics);
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !physicsAnimId) {
+    function resumeBouncingDish() {
+      if (isHomeVisible() && !physicsAnimId) {
         lastTime = performance.now();
         physicsAnimId = requestAnimationFrame(updatePhysics);
       }
+    }
+    window.resumeBouncingDish = resumeBouncingDish;
+
+    resumeBouncingDish();
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) resumeBouncingDish();
     });
   }
 
@@ -9268,7 +9593,10 @@ physical surface intact qualify for 100% legal face-value reimbursement.
 
     if (btnExportCsv) {
       btnExportCsv.addEventListener('click', () => {
-        if (batchNotes.length === 0) return alert('No notes in batch to export!');
+        if (batchNotes.length === 0) {
+          showToast('No notes in batch to export yet.', 'error');
+          return;
+        }
         let csv = 'Line,Denomination,Serial,Condition,Intact_Percent,Payout_Eligible,Timestamp\n';
         batchNotes.forEach((n, i) => {
           const eligible = n.pct >= 50.0 ? 'YES' : 'NO';
@@ -9281,12 +9609,13 @@ physical surface intact qualify for 100% legal face-value reimbursement.
         a.download = `BEP_Disaster_Batch_Schedule_${Date.now()}.csv`;
         a.click();
         audio.successChord();
+        showToast('Disaster Batch CSV exported.', 'success');
       });
     }
 
     if (btnExportPdf) {
       btnExportPdf.addEventListener('click', () => {
-        alert('Compiling official Treasury Casualty Schedule PDF...');
+        showToast('Compiling official Treasury Casualty Schedule PDF...', 'info');
         switchTab('tab-dossier');
         showOfficialForm('BEP5283');
         modal.classList.remove('active');
@@ -9474,6 +9803,8 @@ physical surface intact qualify for 100% legal face-value reimbursement.
     const tBatch = document.getElementById('tile-disaster-batch');
     const tLightbox = document.getElementById('tile-watermark-lightbox');
     const tAtm = document.getElementById('tile-atm-cashout');
+    const tGuides = document.getElementById('tile-open-guides');
+    const tBanks = document.getElementById('tile-open-banks');
     const btnWfShield = document.getElementById('btn-workflow-counter-shield');
     const btnWfJigsaw = document.getElementById('btn-workflow-jigsaw');
     const btnWfAtm = document.getElementById('btn-workflow-atm-cashout');
@@ -9486,6 +9817,8 @@ physical surface intact qualify for 100% legal face-value reimbursement.
     if (tLightbox) tLightbox.addEventListener('click', () => window.openWatermarkLightbox && window.openWatermarkLightbox());
     if (tAtm) tAtm.addEventListener('click', () => window.openAtmProtocol && window.openAtmProtocol());
     if (btnWfAtm) btnWfAtm.addEventListener('click', () => window.openAtmProtocol && window.openAtmProtocol());
+    if (tGuides) tGuides.addEventListener('click', () => { switchTab('tab-database'); audio.tap(); });
+    if (tBanks) tBanks.addEventListener('click', () => { switchTab('tab-locator'); audio.tap(); });
   }
 
 
@@ -9888,27 +10221,10 @@ physical surface intact qualify for 100% legal face-value reimbursement.
 
   // Android Hardware Back Button Dispatcher (Prevents abrupt app exits)
   window.handleAndroidBack = function() {
-    // 0. If Statutory Disclaimer or Privacy Policy modals are open, close them
-    const discModal = document.getElementById('modal-statutory-disclaimer');
-    if (discModal && discModal.classList.contains('active')) {
-      discModal.classList.remove('active');
-      localStorage.setItem('mog_disclaimer_accepted', 'true');
-      audio.modalClose();
-      return true;
-    }
-    const privModal = document.getElementById('modal-privacy-policy');
-    if (privModal && privModal.classList.contains('active')) {
-      privModal.classList.remove('active');
-      audio.modalClose();
-      return true;
-    }
-
     // 1. If Drawer is open, close it
     const drawer = document.getElementById('app-drawer');
-    if (drawer && drawer.classList.contains('open')) {
-      const overlay = document.getElementById('drawer-overlay');
-      if (overlay) overlay.click();
-      else drawer.classList.remove('open');
+    if (drawer && drawer.classList.contains('active')) {
+      closeDrawer();
       audio.modalClose();
       return true;
     }
@@ -9917,6 +10233,7 @@ physical surface intact qualify for 100% legal face-value reimbursement.
     const vaultModal = document.getElementById('modal-vault-auth');
     if (vaultModal && (vaultModal.classList.contains('active') || vaultModal.style.display === 'flex')) {
       if (window.VaultSecurity) window.VaultSecurity.closeModal(false);
+      if (window.MonumentMinty && typeof window.MonumentMinty.checkAutoDodge === 'function') window.MonumentMinty.checkAutoDodge();
       return true;
     }
 
@@ -9926,42 +10243,25 @@ physical surface intact qualify for 100% legal face-value reimbursement.
       purgeModal.classList.remove('active');
       purgeModal.style.display = 'none';
       audio.modalClose();
+      if (window.MonumentMinty && typeof window.MonumentMinty.checkAutoDodge === 'function') window.MonumentMinty.checkAutoDodge();
       return true;
     }
 
-    // 4. If Form Viewer modal is open, dismiss it
-    const formModal = document.getElementById('modal-form-viewer');
-    if (formModal && formModal.classList.contains('active')) {
-      formModal.classList.remove('active');
+    // 4. Unified dismiss for ANY active .modal-overlay (including #modal-info-sheet, disclaimer, privacy, affidavit, currency picker, etc.)
+    const activeModals = document.querySelectorAll('.modal-overlay.active');
+    if (activeModals.length > 0) {
+      const topModal = activeModals[activeModals.length - 1];
+      if (topModal.id === 'modal-statutory-disclaimer') {
+        try { localStorage.setItem('mog_disclaimer_accepted', 'true'); } catch (_) {}
+      }
+      topModal.classList.remove('active');
+      if (topModal.style.display === 'flex') topModal.style.display = '';
       audio.modalClose();
+      if (window.MonumentMinty && typeof window.MonumentMinty.checkAutoDodge === 'function') window.MonumentMinty.checkAutoDodge();
       return true;
     }
 
-    // 5. If Teller Script modal is open, dismiss it
-    const scriptModal = document.getElementById('modal-teller-script');
-    if (scriptModal && scriptModal.classList.contains('active')) {
-      scriptModal.classList.remove('active');
-      audio.modalClose();
-      return true;
-    }
-
-    // 6. If Counter Shield modal is open, dismiss it
-    const shieldModal = document.getElementById('modal-counter-shield');
-    if (shieldModal && shieldModal.classList.contains('active')) {
-      shieldModal.classList.remove('active');
-      audio.modalClose();
-      return true;
-    }
-
-    // 7. If Statutory Info sheet is open, dismiss it
-    const infoSheet = document.getElementById('statutory-info-sheet');
-    if (infoSheet && infoSheet.classList.contains('active')) {
-      infoSheet.classList.remove('active');
-      audio.modalClose();
-      return true;
-    }
-
-    // 8. If on any tab other than Home, navigate back to Home!
+    // 5. If on any tab other than Home, navigate back to Home
     const activeTab = document.querySelector('.tab-pane.active');
     if (activeTab && activeTab.id !== 'tab-home') {
       switchTab('tab-home');
@@ -9969,7 +10269,7 @@ physical surface intact qualify for 100% legal face-value reimbursement.
       return true;
     }
 
-    // 9. On Home tab with no active overlays: return false so native double-back safety handles exit
+    // 6. On Home tab with no active overlays: return false so native double-back safety handles exit
     return false;
   };
 

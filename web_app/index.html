@@ -1,34 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" style="background-color: #0a0d14;">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Monument of Greed — Currency Salvage & Damaged Note Redemption</title>
   <meta name="description" content="Professional utility to assess, measure, and redeem mutilated or torn banknotes using optical computer vision and statutory banking regulations.">
+  <meta name="theme-color" content="#0A0D10">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/png" href="logos/mog-kintsugi-medallion.png">
+  <link rel="icon" type="image/png" href="logos/company_logo_gold.png">
 </head>
-<body class="theme-clay-peach">
+<body class="theme-obsidian-oled">
   <!-- Live Ambient Motion Canvas Layer (Live Moving Atmosphere) -->
   <canvas id="ambient-motion-canvas" class="ambient-motion-canvas"></canvas>
-
-  <!-- Audio Feedback Element (Synthesizer initialized via Web Audio) -->
 
   <!-- App Container -->
   <div id="app" class="app-root">
 
-    <!-- Top Navigation Bar -->
+    <!-- Top Navigation Bar (Refined Private-Bank Header — Zero Truncation) -->
     <header class="top-bar">
       <button id="btn-top-back" class="icon-btn top-back-btn" style="display: none;" aria-label="Back to Dashboard" title="Back to Dashboard">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="19" y1="12" x2="5" y2="12"></line>
           <polyline points="12 19 5 12 12 5"></polyline>
         </svg>
         <span class="top-back-label" data-i18n="back">Back</span>
       </button>
 
-      <button id="btn-drawer-open" class="icon-btn" aria-label="Open Menu Drawer">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <button id="btn-drawer-open" class="icon-btn" aria-label="Open Settings & Navigation Menu" title="Settings & Navigation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -36,54 +35,47 @@
       </button>
 
       <div class="brand-title-wrap" id="brand-header-link">
-        <img src="logos/mog-kintsugi-medallion.png" alt="Monument of Greed Emblem" class="top-brand-logo-img">
+        <div class="brand-logo-wrap" aria-hidden="true">
+          <img src="logos/company_logo_gold.png" alt="Alumungandr Emblem" class="top-brand-logo-img brand-logo-gold">
+          <img src="logos/company_logo_dark.png" alt="Alumungandr Emblem" class="top-brand-logo-img brand-logo-dark">
+        </div>
         <span class="brand-title" data-i18n="brandTitle">Monument of Greed</span>
-        <button id="btn-currency-selector" class="currency-selector-pill" aria-label="Select Country and Currency" title="Select Country & Currency">
-          <span id="active-currency-flag" class="curr-flag">🇺🇸</span>
-          <span id="active-currency-code" class="curr-code">USD</span>
-          <span id="active-currency-symbol" class="curr-sym">($)</span>
-          <span class="curr-arrow">▾</span>
-        </button>
       </div>
 
       <div class="top-bar-actions">
-        <button id="btn-lang-selector" class="lang-pill-btn" title="Display Language" aria-label="Select Display Language" data-i18n-title="displayLanguage">
-          <span id="active-lang-flag" class="top-lang-flag">🇺🇸</span>
-          <span id="active-lang-code" class="top-lang-code">EN</span>
+        <button id="btn-currency-selector" class="currency-selector-pill" aria-label="Select Country and Currency" title="Select Country & Currency">
+          <span id="active-currency-flag" class="curr-flag">🇺🇸</span>
+          <span id="active-currency-code" class="curr-code">USD</span>
+          <span id="active-currency-symbol" class="curr-sym" style="display:none;">($)</span>
+          <span class="curr-arrow">▾</span>
         </button>
-        <button id="btn-sound-toggle" class="icon-btn" title="Toggle Tactile Audio" aria-label="Toggle Tactile Audio">
-          <span id="sound-icon-symbol">🔊</span>
-        </button>
-        <button id="btn-help-onboarding" class="icon-btn" title="How It Works / Onboarding" aria-label="How It Works">
-          <span class="help-question-symbol">❓</span>
-        </button>
-        <button id="btn-theme-quick" class="icon-btn" title="Toggle Live Theme" aria-label="Toggle Live Theme">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-          </svg>
-        </button>
-        <button id="btn-pro-crown" class="icon-btn crown-btn" title="Statutory Certification" aria-label="Pro Certification">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+        <div id="minty-header-wrap" class="minty-header-wrap" style="display: none;" role="button" tabindex="0" title="Minty — Currency Salvage Companion (Tap for Status)" aria-label="Minty Companion">
+          <canvas id="canvas-minty-header" width="38" height="38"></canvas>
+        </div>
+        <button id="btn-help-onboarding" class="icon-btn" title="How It Works / Guide" aria-label="How It Works">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
           </svg>
         </button>
       </div>
     </header>
 
-    <!-- Side Drawer Menu -->
+    <!-- Reorganized Slide-Over Navigation & Workstation Settings Drawer -->
     <div id="drawer-overlay" class="drawer-overlay"></div>
-    <aside id="app-drawer" class="app-drawer">
+    <aside id="app-drawer" class="app-drawer" aria-label="Navigation & Workstation Settings">
       <div class="drawer-header">
-        <div class="drawer-logo-wrap">
-          <img src="logos/mog-kintsugi-medallion.png" alt="Monument of Greed Logo" class="drawer-logo-img">
+        <div class="drawer-logo-wrap" aria-hidden="true">
+          <img src="logos/company_logo_gold.png" alt="" class="drawer-logo-img brand-logo-gold">
+          <img src="logos/company_logo_dark.png" alt="" class="drawer-logo-img brand-logo-dark">
         </div>
         <div class="drawer-header-text">
           <div class="drawer-brand-name">MONUMENT OF GREED</div>
-          <div class="drawer-brand-sub">Currency Salvage Division</div>
+          <div class="drawer-brand-sub" data-i18n="brandSubtitle">Currency Salvage Division</div>
         </div>
         <button id="btn-drawer-close" class="icon-btn drawer-close-btn" aria-label="Close Menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -91,291 +83,291 @@
       </div>
 
       <div class="drawer-content">
+        <!-- 1. Navigation Modules (Monochrome Vector Icons) -->
         <div class="drawer-section-title" data-i18n="drawerNav">NAVIGATION</div>
         <ul class="drawer-menu-list">
           <li>
             <a href="#home" class="drawer-nav-link active" data-tab="tab-home">
-              <span class="drawer-nav-icon">🏠</span>
+              <span class="drawer-nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg></span>
               <span data-i18n="drawerHome">Home Dashboard</span>
             </a>
           </li>
           <li>
             <a href="#scanner" class="drawer-nav-link" data-tab="tab-scanner">
-              <span class="drawer-nav-icon">📷</span>
+              <span class="drawer-nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h2"/><path d="M16 3h2a2 2 0 0 1 2 2v2"/><path d="M20 17v2a2 2 0 0 1-2 2h-2"/><path d="M8 21H6a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg></span>
               <span data-i18n="drawerScanner">Optical Surface Scanner</span>
             </a>
           </li>
           <li>
             <a href="#grid" class="drawer-nav-link" data-tab="tab-grid">
-              <span class="drawer-nav-icon">📐</span>
+              <span class="drawer-nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></span>
               <span data-i18n="drawerGrid">Interactive 100-Grid Audit</span>
             </a>
           </li>
           <li>
             <a href="#database" class="drawer-nav-link" data-tab="tab-database">
-              <span class="drawer-nav-icon">📚</span>
+              <span class="drawer-nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
               <span data-i18n="drawerDatabase">Global Redemption Database</span>
             </a>
           </li>
           <li>
             <a href="#locator" class="drawer-nav-link" data-tab="tab-locator">
-              <span class="drawer-nav-icon">📍</span>
+              <span class="drawer-nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg></span>
               <span data-i18n="drawerLocator">Central Bank Locator</span>
             </a>
           </li>
           <li>
             <a href="#dossier" class="drawer-nav-link" data-tab="tab-dossier">
-              <span class="drawer-nav-icon">📑</span>
+              <span class="drawer-nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
               <span data-i18n="drawerDossier">Claim Dossier Generator</span>
             </a>
           </li>
           <li>
             <a href="#vault" class="drawer-nav-link" data-tab="tab-vault">
-              <span class="drawer-nav-icon">💼</span>
+              <span class="drawer-nav-icon" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4"/><circle cx="16" cy="12" r="1"/></svg></span>
               <span data-i18n="drawerVault">My Salvage Vault</span>
             </a>
           </li>
         </ul>
 
+        <!-- 2. Appearance & Live Theme Swatches -->
+        <div class="drawer-section-head">
+          <span class="drawer-section-title" data-i18n="drawerTheme">SELECT LIVE THEME</span>
+          <span id="badge-holiday-season" class="drawer-holiday-badge" style="display:none;">🎄 Holiday</span>
+        </div>
+        <div class="drawer-theme-grid" id="drawer-theme-grid">
+          <button type="button" class="theme-select-btn active" data-theme="theme-obsidian-oled">
+            <span class="theme-swatch-dot" style="background:linear-gradient(135deg,#0A0D10 50%,#E6C78A 50%);"></span>
+            <span class="theme-swatch-text"><strong data-i18n="themeObsidian">Obsidian Treasury</strong><small>Default Dark</small></span>
+          </button>
+          <button type="button" class="theme-select-btn" data-theme="theme-vault-emerald">
+            <span class="theme-swatch-dot" style="background:linear-gradient(135deg,#0B2F21 50%,#34D399 50%);"></span>
+            <span class="theme-swatch-text"><strong data-i18n="themeVaultEmerald">Vault Emerald</strong><small>Intaglio Green</small></span>
+          </button>
+          <button type="button" class="theme-select-btn" data-theme="theme-royal-gold">
+            <span class="theme-swatch-dot" style="background:linear-gradient(135deg,#0F172A 50%,#F5B942 50%);"></span>
+            <span class="theme-swatch-text"><strong data-i18n="themeRoyalGold">Royal Gold</strong><small>Navy Bullion</small></span>
+          </button>
+          <button type="button" class="theme-select-btn" data-theme="theme-cyber-mint">
+            <span class="theme-swatch-dot" style="background:linear-gradient(135deg,#0A1622 50%,#22D3EE 50%);"></span>
+            <span class="theme-swatch-text"><strong data-i18n="themeCyberMint">Cyber Mint</strong><small>Optical HUD</small></span>
+          </button>
+          <button type="button" class="theme-select-btn" data-theme="theme-clay-peach">
+            <span class="theme-swatch-dot" style="background:linear-gradient(135deg,#F8F4EE 50%,#D97706 50%);"></span>
+            <span class="theme-swatch-text"><strong data-i18n="themeWarmClay">Warm Clay Light</strong><small>Light Mode</small></span>
+          </button>
+          <button type="button" class="theme-select-btn" data-theme="theme-secret-christmas" id="btn-theme-christmas" style="display:none;">
+            <span class="theme-swatch-dot" style="background:linear-gradient(135deg,#082018 50%,#C83232 50%);"></span>
+            <span class="theme-swatch-text"><strong data-i18n="themeSecretChristmas">Winter Treasury</strong><small>Dec Secret</small></span>
+          </button>
+        </div>
+
+        <!-- 3. Minty Cyber-Piggy Mascot & Behavior Controls (Single Mascot — No Changer) -->
+        <div class="drawer-section-head">
+          <span class="drawer-section-title" data-i18n="drawerMascotTitle">MINTY MASCOT &amp; BEHAVIOR</span>
+          <span id="badge-minty-status" class="drawer-status-pill">Roaming</span>
+        </div>
+        <div class="minty-segmented" id="minty-mode-switch">
+          <button type="button" class="minty-seg-btn active" data-minty-mode="roaming" id="btn-minty-roaming">🐷 Free Roam</button>
+          <button type="button" class="minty-seg-btn" data-minty-mode="docked" id="btn-minty-docked">📌 Header</button>
+          <button type="button" class="minty-seg-btn" data-minty-mode="off" id="btn-minty-off">Off</button>
+        </div>
+        <div id="minty-roam-area-wrap" class="minty-behavior-subrow">
+          <span class="minty-behavior-label">Roaming Zone</span>
+          <div class="minty-segmented minty-segmented-compact" id="minty-roam-area-switch">
+            <button type="button" class="minty-seg-btn active" data-roam-area="all" id="btn-minty-roam-all">Edges &amp; Page</button>
+            <button type="button" class="minty-seg-btn" data-roam-area="edges" id="btn-minty-roam-edges">Edges Only</button>
+          </div>
+        </div>
+        <div id="minty-behavior-hint" class="minty-behavior-hint">Crawls edges &amp; page in 3D • Sleeps when idle • Tap or drag anywhere</div>
+
+        <!-- 4. Audio & Haptics Toggle -->
+        <div class="drawer-section-title" data-i18n="drawerAudioTitle">AUDIO &amp; HAPTICS</div>
+        <button type="button" id="btn-sound-toggle" class="drawer-toggle-row" aria-label="Toggle Tactile Audio">
+          <div class="drawer-toggle-left">
+            <span id="sound-icon-symbol" class="drawer-toggle-icon">🔊</span>
+            <div>
+              <div class="drawer-toggle-title" data-i18n="audioToggleTitle">Tactile Audio Feedback</div>
+              <small class="drawer-toggle-sub" data-i18n="audioToggleSub">Coin chimes, scan lock &amp; haptics</small>
+            </div>
+          </div>
+          <span id="sound-state-pill" class="drawer-pill-toggle on">ON</span>
+        </button>
+
+        <!-- 5. Display Language (Single Clean Control) -->
         <div class="drawer-section-title" data-i18n="displayLanguage">DISPLAY LANGUAGE</div>
         <div class="drawer-lang-selector-row">
-          <button id="drawer-btn-lang" class="drawer-lang-btn" type="button" title="Select Display Language">
-            <span style="display:flex;align-items:center;gap:8px;">
-              <span id="drawer-lang-flag">🇺🇸</span>
-              <span id="drawer-lang-name">English (US)</span>
-            </span>
-            <span class="curr-arrow">▾</span>
-          </button>
+          <select id="drawer-lang-select" class="drawer-lang-select" aria-label="Select Display Language">
+            <option value="en">🇺🇸 English (US)</option>
+            <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="es">🇪🇸 Español (Spanish)</option>
+            <option value="de">🇩🇪 Deutsch (German)</option>
+            <option value="fr">🇫🇷 Français (French)</option>
+            <option value="ja">🇯🇵 日本語 (Japanese)</option>
+            <option value="zh">🇨🇳 简体中文 (Chinese)</option>
+          </select>
         </div>
 
-        <div class="drawer-section-title" data-i18n="drawerTheme">SELECT LIVE THEME</div>
-        <div class="drawer-theme-picker">
-          <button class="theme-select-btn active" data-theme="theme-clay-peach">
-            <span class="theme-dot dot-clay"></span>
-            <span data-i18n="themeWarmClay">Warm Clay & Peach</span>
-          </button>
-          <button class="theme-select-btn" data-theme="theme-vault-emerald">
-            <span class="theme-dot dot-emerald"></span>
-            <span data-i18n="themeVaultEmerald">Vault Emerald</span>
-          </button>
-          <button class="theme-select-btn" data-theme="theme-obsidian-oled">
-            <span class="theme-dot dot-obsidian"></span>
-            <span data-i18n="themeObsidian">Obsidian OLED</span>
-          </button>
-          <button class="theme-select-btn" data-theme="theme-royal-gold">
-            <span class="theme-dot dot-royal"></span>
-            <span data-i18n="themeRoyalGold">Royal Gold & Navy</span>
-          </button>
-          <button class="theme-select-btn" data-theme="theme-cyber-mint">
-            <span class="theme-dot dot-cyber"></span>
-            <span data-i18n="themeCyberMint">Cyber Mint</span>
-          </button>
-        </div>
-
+        <!-- 6. Statutory & Privacy Controls -->
         <div class="drawer-section-title" data-i18n="drawerStandards">GLOBAL LEGAL STANDARDS</div>
-        <div class="drawer-legal-box">
-          <div class="drawer-legal-item">
-            <strong>US 31 CFR Part 100:</strong> >50% surface area = 100% full face value redemption.
+        <details class="drawer-legal-accordion">
+          <summary><span>US 31 CFR 100 • ECB • BoE • BOJ Summary</span><span>▾</span></summary>
+          <div class="drawer-legal-box">
+            <div class="drawer-legal-item"><strong>US 31 CFR Part 100:</strong> &gt;50% surface area = 100% full face value redemption.</div>
+            <div class="drawer-legal-item"><strong>ECB Decision 2013/10:</strong> Euro notes replaced if &gt;50% presented.</div>
+            <div class="drawer-legal-item"><strong>Bank of England:</strong> Currency &amp; Bank Notes Act for damaged polymer.</div>
+            <div class="drawer-legal-item"><strong>Bank of Jamaica:</strong> Section 28 statutory tender reclamation.</div>
           </div>
-          <div class="drawer-legal-item">
-            <strong>ECB Decision 2013/10:</strong> Euro notes replaced if >50% presented.
-          </div>
-          <div class="drawer-legal-item">
-            <strong>Bank of England:</strong> Currency & Bank Notes Act for damaged polymer.
-          </div>
-          <div class="drawer-legal-item">
-            <strong>Bank of Jamaica:</strong> Section 28 statutory tender reclamation.
-          </div>
+        </details>
+
+        <div class="drawer-link-list">
+          <button id="btn-pro-crown" class="drawer-list-item" type="button">
+            <span data-i18n="drawerCertification">Statutory Certification</span>
+            <span class="drawer-chevron">›</span>
+          </button>
+          <button id="btn-drawer-disclaimer" class="drawer-list-item" type="button">
+            <span data-i18n="drawerDisclaimer">Statutory Disclaimer</span>
+            <span class="drawer-chevron">›</span>
+          </button>
+          <button id="btn-drawer-privacy-btn" class="drawer-list-item" type="button">
+            <span data-i18n="drawerPrivacy">Offline Privacy Policy</span>
+            <span class="drawer-chevron">›</span>
+          </button>
         </div>
       </div>
 
       <div class="drawer-footer">
-        <div class="drawer-offline-badge" id="btn-drawer-privacy" style="cursor:pointer;" title="View Data Safety & Privacy Policy">
-          <span class="offline-badge-shield">🛡️</span>
-          <div class="offline-badge-text">
-            <strong>100% Offline • Zero Cloud Upload</strong>
-            <p>Bank-grade privacy • Tap to view Data Safety Policy</p>
+        <div class="charter-badge" id="btn-drawer-privacy" style="cursor:pointer;" title="View Data Safety & Privacy Policy">
+          <div class="charter-mini-wrap" aria-hidden="true">
+            <img src="logos/company_logo_gold.png" alt="" class="charter-mini-seal brand-logo-gold">
+            <img src="logos/company_logo_dark.png" alt="" class="charter-mini-seal brand-logo-dark">
           </div>
-        </div>
-        <div style="margin: 8px 0; display:flex; gap:6px;">
-          <button id="btn-drawer-disclaimer" class="btn btn-sm btn-secondary" style="flex:1; font-size:11px; padding:6px 8px;" type="button" data-i18n="drawerDisclaimer">⚖️ Statutory Terms</button>
-          <button id="btn-drawer-privacy-btn" class="btn btn-sm btn-secondary" style="flex:1; font-size:11px; padding:6px 8px;" type="button" data-i18n="drawerPrivacy">🛡️ Privacy Policy</button>
-        </div>
-        <div class="charter-badge">
-          <img src="logos/alu-company-logo-symbol.png" alt="Charter Seal" class="charter-mini-seal">
           <div class="charter-text">
             <strong>Alumungandr Master Charter © 2026</strong>
-            <p>100% Offline Optical Processing • No Data Leaves Device</p>
+            <p>100% Offline Optical Processing • Zero Cloud Upload</p>
           </div>
         </div>
       </div>
     </aside>
 
-    <!-- Tactile Amber Rail & Quick Action Strip (Inspired by Reference Design) -->
-    <!-- Tactile Amber Rail & Quick Action Strip (Retractable on Mobile) -->
-    <nav id="tactile-quick-strip" class="tactile-quick-strip" aria-label="Tactile Quick Rail">
-      <div class="tactile-rail-groove"></div>
-      <button id="rail-toggle-tab" class="rail-toggle-tab" title="Toggle Quick Rail" aria-label="Toggle Quick Rail">
-        <span class="rail-toggle-icon">▶</span>
-      </button>
-      <div class="rail-buttons-column">
-        <button id="rail-btn-scan" class="rail-icon-btn" title="Quick Camera Scan" aria-label="Camera Scan">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-            <circle cx="12" cy="13" r="4"></circle>
-          </svg>
-        </button>
-        <button id="rail-btn-currency" class="rail-icon-btn" title="Choose Country / Currency" aria-label="Select Currency">
-          <span class="rail-sym-badge">$</span>
-        </button>
-        <button id="rail-btn-teller" class="rail-icon-btn" title="Bank Teller Talk Script" aria-label="Teller Script">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-          </svg>
-        </button>
-        <button id="rail-btn-dossier" class="rail-icon-btn" title="Claim Dossier & PDF" aria-label="Claim Dossier">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-          </svg>
-        </button>
-        <button id="rail-btn-help" class="rail-icon-btn" title="Consumer Guide / Onboarding" aria-label="Help Guide">
-          <span class="rail-help-sym">❓</span>
-        </button>
-      </div>
-    </nav>
-
     <!-- Main Content Area -->
     <main class="main-content">
 
       <!-- ======================================================== -->
-      <!-- TAB 1: HOME DASHBOARD (InShot-Inspired Aesthetic)        -->
+      <!-- TAB 1: HOME DASHBOARD (Luxury Treasury + Bouncing Orbs)  -->
       <!-- ======================================================== -->
       <section id="tab-home" class="tab-pane active">
-        
-        <!-- Hero Section: CREATE NEW (InShot Style) -->
-        <div class="home-hero-container">
-          <div class="section-label-row">
-            <span class="section-label" data-i18n="assessDamagedNote">ASSESS DAMAGED NOTE</span>
-            <span class="section-sub-label" data-i18n="statutoryAudit">STATUTORY AUDIT</span>
-          </div>
 
-          <!-- Floating White Action Card with 3 Big Circular Buttons -->
-          <div class="hero-action-card">
-            <div class="circular-triggers-row">
-
-              <!-- Trigger 1: Live Camera Scan (Pink/Coral Circle) -->
-              <div class="action-trigger-item" id="trigger-live-scan">
-                <button class="circle-btn circle-pink" aria-label="Open Camera Scan">
-                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                    <circle cx="12" cy="13" r="4"></circle>
-                  </svg>
-                </button>
-                <span class="trigger-label" data-i18n="heroLiveScan">Live Scan</span>
-              </div>
-
-              <!-- Trigger 2: Upload Bill Photo (Warm Orange/Peach Circle with Badge) -->
-              <div class="action-trigger-item" id="trigger-upload-photo">
-                <button class="circle-btn circle-peach" aria-label="Upload Banknote Photo">
-                  <span class="trigger-badge">⚡</span>
-                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                  </svg>
-                </button>
-                <span class="trigger-label" data-i18n="heroUploadPhoto">Upload Photo</span>
-              </div>
-
-              <!-- Trigger 3: Interactive Grid Audit (Tangerine/Mint Circle) -->
-              <div class="action-trigger-item" id="trigger-grid-audit">
-                <button class="circle-btn circle-tangerine" aria-label="Manual 100-Grid Audit">
-                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="3" y1="9" x2="21" y2="9"></line>
-                    <line x1="3" y1="15" x2="21" y2="15"></line>
-                    <line x1="9" y1="3" x2="9" y2="21"></line>
-                    <line x1="15" y1="3" x2="15" y2="21"></line>
-                  </svg>
-                </button>
-                <span class="trigger-label" data-i18n="heroGridAudit">Grid Audit</span>
-              </div>
-
-            </div>
-            <!-- Independent File Input -->
-            <input type="file" id="file-input-upload" accept="image/*" class="visually-hidden">
-          </div>
-        </div>
-
-        <!-- Active Selected Currency Workflow Card: Consumer-First, Neater, Real Legality -->
-        <div class="active-currency-card" id="active-currency-workflow-card">
-          <div class="curr-card-header">
-            <div class="curr-card-brand">
-              <span class="curr-card-flag" id="workflow-currency-flag">🇺🇸</span>
-              <div class="curr-card-titles">
-                <span class="curr-card-eyebrow" data-i18n="activeCurrencyWorkflow">ACTIVE CURRENCY WORKFLOW</span>
-                <h3 class="curr-card-name" id="workflow-currency-name">United States Dollar ($ USD)</h3>
-              </div>
-            </div>
-            <button id="btn-workflow-switch-curr" class="btn-sm btn-outline curr-switch-btn" type="button" title="Switch Country / Currency">
-              <span data-i18n="change">Change</span> ▾
+        <!-- Hero Vault Card: Glowing Emerald Tick Ring + Live Interactive Currency Balls -->
+        <div class="luxury-vault-hero-card">
+          <div class="vault-hero-topline">
+            <span class="vault-eyebrow" data-i18n="activeCurrencyWorkflow">ACTIVE CURRENCY WORKFLOW</span>
+            <button id="btn-workflow-switch-curr" class="vault-curr-switch-chip" type="button" title="Switch Country / Currency">
+              <span id="workflow-currency-flag">🇺🇸</span>
+              <span id="workflow-currency-name">United States Dollar ($ USD)</span>
+              <span class="curr-arrow">▾</span>
             </button>
           </div>
 
-          <!-- Tactile Dish Element (Inspired by Reference Image Tray Element) -->
-          <div class="tactile-salvage-tray">
-            <div class="tactile-tray-dish" id="tactile-tray-dish" title="Tap or swirl to bounce currency tokens crazily!" role="button" tabindex="0" aria-label="Interactive 100% Par Value Vault">
+          <div class="vault-dial-stage">
+            <div class="vault-tick-ring" aria-hidden="true"></div>
+            <!-- Interactive Bouncing Currency Orbs Dish (Kept & Styled for Luxury Vault UI) -->
+            <div class="tactile-tray-dish" id="tactile-tray-dish" title="Tap or swirl to bounce currency coins!" role="button" tabindex="0" aria-label="Interactive 100% Par Value Currency Vault">
               <div class="dish-glow-rim"></div>
               <div class="dish-physics-tokens" id="dish-physics-tokens">
-                <span class="phys-token hero-token" id="dish-token-hero" data-idx="0" style="color:#fbbf24;">$</span>
-                <span class="phys-token" data-idx="1" style="color:#38bdf8;">€</span>
-                <span class="phys-token" data-idx="2" style="color:#f59e0b;">£</span>
-                <span class="phys-token" data-idx="3" style="color:#c084fc;">¥</span>
-                <span class="phys-token" data-idx="4" style="color:#fb923c;">₹</span>
-                <span class="phys-token" data-idx="5" style="color:#34d399;">₣</span>
+                <span class="phys-token hero-token" id="dish-token-hero" data-idx="0">$</span>
+                <span class="phys-token" data-idx="1">€</span>
+                <span class="phys-token" data-idx="2">£</span>
+                <span class="phys-token" data-idx="3">¥</span>
+                <span class="phys-token" data-idx="4">₹</span>
+                <span class="phys-token" data-idx="5">₣</span>
               </div>
-              <div class="tray-dish-inner-label">
-                <span class="tray-status-dot"></span>
-                <span id="workflow-status-guarantee" data-i18n="parValueProtected">100% PAR VALUE PROTECTED</span>
+              <div class="vault-dial-center-readout" aria-hidden="true">
+                <div class="vault-pct-figure" id="hero-par-pct">100%</div>
+                <div class="vault-pct-caption" id="workflow-status-guarantee" data-i18n="parValueProtected">PAR VALUE PROTECTED</div>
               </div>
               <div class="dish-tap-wave" id="dish-tap-wave"></div>
             </div>
-            <div class="tactile-tray-content">
-              <div class="simple-consumer-rule">
-                <strong data-i18n="consumerRulePrefix">Consumer Rule:</strong> <span id="workflow-simple-rule">If more than half (50%) of your banknote survives, central banks are legally required to exchange it for 100% full cash value.</span>
-                <button class="info-circle-btn" data-info-id="statute-general" title="Official Central Bank Statutory Thresholds" aria-label="Statute Information" type="button">ⓘ</button>
-              </div>
-              <div class="curr-quick-actions-row">
-                <button class="btn-curr-action accent" id="btn-workflow-counter-shield" type="button" title="Present Teller Defense Mode">
-                  <span class="curr-action-icon">🛡️</span>
-                  <span data-i18n="actionCounterShield">Counter Shield</span>
-                </button>
-                <button class="btn-curr-action" id="btn-workflow-jigsaw" type="button" title="Ripped Note Jigsaw Assembler">
-                  <span class="curr-action-icon">🧩</span>
-                  <span data-i18n="actionJigsaw">Jigsaw</span>
-                </button>
-                <button class="btn-curr-action" id="btn-workflow-teller-script" type="button" title="View Bank Teller Script">
-                  <span class="curr-action-icon">💬</span>
-                  <span data-i18n="actionTellerScript">Teller Script</span>
-                </button>
-                <button class="btn-curr-action" id="btn-workflow-atm-cashout" type="button" title="ATM Cash-Out Protocol & Good Side Rule">
-                  <span class="curr-action-icon">🏧</span>
-                  <span data-i18n="actionAtmCashOut">ATM Cash-Out</span>
-                </button>
-                <button class="btn-curr-action" id="btn-workflow-mailer" type="button" title="Print Free Submission Mailer">
-                  <span class="curr-action-icon">📮</span>
-                  <span data-i18n="actionMailer">Mailer</span>
-                </button>
-                <button class="btn-curr-action primary" id="btn-workflow-scan-now" type="button" title="Scan Banknote with Camera">
-                  <span class="curr-action-icon">📷</span>
-                  <span data-i18n="actionScanBill">Scan Bill</span>
-                </button>
-              </div>
-            </div>
           </div>
 
-          <!-- Expandable Real Statutory Code (Mainstream simplicity upfront, authentic legality on demand) -->
+          <div class="vault-covered-pill">
+            <span class="vault-covered-check" aria-hidden="true">✓</span>
+            <span data-i18n="fullValueCovered">Full Value Covered</span>
+          </div>
+        </div>
+
+        <!-- Primary Action Hierarchy (Clean Sovereign Emerald CTA + 2 Gold-Rimmed Secondary Buttons) -->
+        <div class="home-actions-block">
+          <button type="button" class="btn-luxury-primary" id="trigger-live-scan" aria-label="Open Camera Scan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span data-i18n="scanDamagedNote">Scan Damaged Note</span>
+          </button>
+
+          <div class="home-secondary-grid">
+            <button type="button" class="btn-luxury-secondary" id="trigger-upload-photo" aria-label="Upload Banknote Photo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span data-i18n="heroUploadPhoto">Upload Photo</span>
+            </button>
+            <button type="button" class="btn-luxury-secondary" id="trigger-grid-audit" aria-label="Manual 100-Grid Audit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="3" y1="15" x2="21" y2="15"></line>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+                <line x1="15" y1="3" x2="15" y2="21"></line>
+              </svg>
+              <span data-i18n="heroGridAudit">Grid Audit</span>
+            </button>
+          </div>
+          <!-- Independent File Input -->
+          <input type="file" id="file-input-upload" accept="image/*" class="visually-hidden">
+        </div>
+
+        <!-- Refined Statutory Rule Card & Compact Workflow Strip -->
+        <div class="active-currency-card luxury-statute-card" id="active-currency-workflow-card">
+          <div class="statute-card-top">
+            <div class="simple-consumer-rule">
+              <strong data-i18n="consumerRulePrefix">Consumer Rule:</strong>
+              <span id="workflow-simple-rule">If more than half (50%) of your United States Dollar note survives, Bureau of Engraving and Printing (BEP) / Federal Reserve is legally required to replace it for 100% full cash value.</span>
+            </div>
+            <button class="info-circle-btn" data-info-id="statute-general" title="Official Central Bank Statutory Thresholds" aria-label="Statute Information" type="button">ⓘ</button>
+          </div>
+
+          <div class="statute-micro-checks">
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span data-i18n="microPaperIntegrity">Paper Integrity</span></span>
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="10" y2="10"/><line x1="14" y1="14" x2="18" y2="14"/></svg><span data-i18n="microSerialMatch">Serial Match</span></span>
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg><span data-i18n="microWatermark">Watermark</span></span>
+          </div>
+
+          <div class="curr-quick-actions-row">
+            <button class="btn-curr-action accent" id="btn-workflow-counter-shield" type="button" title="Present Teller Defense Mode">
+              <span data-i18n="actionCounterShield">Counter Shield</span>
+            </button>
+            <button class="btn-curr-action" id="btn-workflow-jigsaw" type="button" title="Ripped Note Jigsaw Assembler">
+              <span data-i18n="actionJigsaw">Jigsaw</span>
+            </button>
+            <button class="btn-curr-action" id="btn-workflow-teller-script" type="button" title="View Bank Teller Script">
+              <span data-i18n="actionTellerScript">Teller Script</span>
+            </button>
+            <button class="btn-curr-action" id="btn-workflow-atm-cashout" type="button" title="ATM Cash-Out Protocol & Good Side Rule">
+              <span data-i18n="actionAtmCashOut">ATM Cash-Out</span>
+            </button>
+            <button class="btn-curr-action" id="btn-workflow-mailer" type="button" title="Print Free Submission Mailer">
+              <span data-i18n="actionMailer">Mailer</span>
+            </button>
+            <button class="btn-curr-action primary" id="btn-workflow-scan-now" type="button" title="Scan Banknote with Camera">
+              <span data-i18n="actionScanBill">Scan Bill</span>
+            </button>
+          </div>
+
+          <!-- Expandable Real Statutory Code -->
           <details class="statutory-details-accordion" id="workflow-statutory-accordion">
             <summary class="accordion-summary">
               <span data-i18n="lawAuthorityTitle">Official Central Bank Law & Authority</span>
@@ -392,7 +384,7 @@
               </div>
               <div class="statute-item">
                 <span class="statute-label" data-i18n="statutoryCriterionLabel">Statutory Criterion:</span>
-                <span class="statute-val" id="workflow-statute-rule">> 50.0% surface area required for 100% face-value reimbursement. If ≤ 50% remains, requires sworn affidavit proving missing portion was completely destroyed.</span>
+                <span class="statute-val" id="workflow-statute-rule">&gt; 50.0% surface area required for 100% face-value reimbursement. If ≤ 50% remains, requires sworn affidavit proving missing portion was completely destroyed.</span>
               </div>
               <div class="statute-item">
                 <span class="statute-label" data-i18n="officialMailingDeskLabel">Official Mailing Desk:</span>
@@ -411,8 +403,8 @@
           <div class="consumer-tools-grid">
             <!-- Tool 1: Counter Shield -->
             <div class="tool-tile" id="tile-counter-shield" role="button" tabindex="0">
-              <div class="tool-tile-icon-wrap bg-shield">
-                <span class="tool-icon">🛡️</span>
+              <div class="tool-tile-icon-wrap bg-shield" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
               </div>
               <div class="tool-tile-info">
                 <h4 class="tool-tile-title" data-i18n="tool1Title">Teller Counter Shield</h4>
@@ -423,8 +415,8 @@
 
             <!-- Tool 2: Multi-Fragment Jigsaw -->
             <div class="tool-tile" id="tile-jigsaw-assembler" role="button" tabindex="0">
-              <div class="tool-tile-icon-wrap bg-jigsaw">
-                <span class="tool-icon">🧩</span>
+              <div class="tool-tile-icon-wrap bg-jigsaw" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M13 17h8M17 13v8"/></svg>
               </div>
               <div class="tool-tile-info">
                 <h4 class="tool-tile-title" data-i18n="tool2Title">Ripped Note Jigsaw</h4>
@@ -435,8 +427,8 @@
 
             <!-- Tool 3: Disaster Recovery Batch -->
             <div class="tool-tile" id="tile-disaster-batch" role="button" tabindex="0">
-              <div class="tool-tile-icon-wrap bg-batch">
-                <span class="tool-icon">🌊</span>
+              <div class="tool-tile-icon-wrap bg-batch" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
               </div>
               <div class="tool-tile-info">
                 <h4 class="tool-tile-title" data-i18n="tool3Title">Disaster Recovery Batch</h4>
@@ -447,24 +439,48 @@
 
             <!-- Tool 4: Watermark & UV Lightbox -->
             <div class="tool-tile" id="tile-watermark-lightbox" role="button" tabindex="0">
-              <div class="tool-tile-icon-wrap bg-lightbox">
-                <span class="tool-icon">🔬</span>
+              <div class="tool-tile-icon-wrap bg-lightbox" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><circle cx="11" cy="11" r="3"/></svg>
               </div>
               <div class="tool-tile-info">
-                <h4 class="tool-tile-title" data-i18n="tool4Title">Watermark & UV Lab</h4>
-                <p class="tool-tile-desc" data-i18n="tool4Desc">Substrate backlight illumination & 365nm spectral security filter</p>
+                <h4 class="tool-tile-title" data-i18n="tool4Title">Watermark &amp; UV Lab</h4>
+                <p class="tool-tile-desc" data-i18n="tool4Desc">Substrate backlight illumination &amp; 365nm spectral security filter</p>
               </div>
               <span class="tool-chevron">›</span>
             </div>
 
             <!-- Tool 5: ATM Instant Cash-Out -->
             <div class="tool-tile" id="tile-atm-cashout" role="button" tabindex="0">
-              <div class="tool-tile-icon-wrap atm-accent">
-                <span class="tool-icon">🏧</span>
+              <div class="tool-tile-icon-wrap atm-accent" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
               </div>
               <div class="tool-tile-info">
                 <h4 class="tool-tile-title" data-i18n="tool5Title">ATM Instant Cash-Out</h4>
                 <p class="tool-tile-desc" data-i18n="tool5Desc">Deposit damaged note at any cash-in ATM for 100% face-value cash out (Good side first)</p>
+              </div>
+              <span class="tool-chevron">›</span>
+            </div>
+
+            <!-- Tool 6: Global Redemption Guides Shortcut -->
+            <div class="tool-tile" id="tile-open-guides" role="button" tabindex="0">
+              <div class="tool-tile-icon-wrap bg-guides" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div class="tool-tile-info">
+                <h4 class="tool-tile-title" data-i18n="drawerDatabase">Global Redemption Database</h4>
+                <p class="tool-tile-desc" data-i18n="databaseSubtitle">Statutory central bank regulations, thresholds &amp; official submission forms</p>
+              </div>
+              <span class="tool-chevron">›</span>
+            </div>
+
+            <!-- Tool 7: Central Bank Locator Shortcut -->
+            <div class="tool-tile" id="tile-open-banks" role="button" tabindex="0">
+              <div class="tool-tile-icon-wrap bg-banks" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+              </div>
+              <div class="tool-tile-info">
+                <h4 class="tool-tile-title" data-i18n="drawerLocator">Central Bank Locator</h4>
+                <p class="tool-tile-desc" data-i18n="locatorSubtitle">Central bank windows, postal depositories &amp; verified cash offices</p>
               </div>
               <span class="tool-chevron">›</span>
             </div>
@@ -879,6 +895,7 @@
                 <p id="numis-desc">This vintage note carries significant collector premium. Appraise before central bank surrender!</p>
               </div>
               <button class="info-circle-btn" data-info-id="numismatic-collector" title="Collector Value & Rarity" aria-label="Numismatic Info" type="button" style="margin-left:auto;">ⓘ</button>
+              <button id="btn-dismiss-numismatic" class="icon-btn" title="Dismiss Warning" aria-label="Dismiss Warning" type="button" style="width:26px;height:26px;font-size:14px;">✕</button>
             </div>
 
             <!-- Standby: No Banknote Detected Banner -->
@@ -1283,8 +1300,19 @@
                   <input type="text" id="dossier-claimant-name" class="styled-input" placeholder="e.g. Jane Doe" value="Legal Currency Bearer">
                 </div>
                 <div class="form-group">
-                  <label for="dossier-phone">Contact Phone / Email:</label>
+                  <label for="dossier-phone">Contact Phone:</label>
                   <input type="text" id="dossier-phone" class="styled-input" placeholder="e.g. +1 (555) 019-2834" value="+1 (555) 234-5678">
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="dossier-email">Contact Email:</label>
+                  <input type="email" id="dossier-email" class="styled-input" placeholder="e.g. bearer@domain.com" value="bearer@salvage.pro">
+                </div>
+                <div class="form-group">
+                  <label for="dossier-address">Mailing Address:</label>
+                  <input type="text" id="dossier-address" class="styled-input" placeholder="Street, City, State / Postal" value="1200 Financial Plaza, Suite 400">
                 </div>
               </div>
 
@@ -1380,7 +1408,7 @@
             <div class="dossier-sheet" id="printable-dossier">
               <div class="dossier-sheet-header">
                 <div class="dossier-header-logo">
-                  <img src="logos/mog-kintsugi-medallion.png" alt="Official Header Seal" class="sheet-seal-img">
+                  <img src="logos/company_logo_dark.png" alt="Alumungandr Official Seal" class="sheet-seal-img">
                 </div>
                 <div class="dossier-header-text">
                   <div class="sheet-title">CLAIM DOSSIER FOR MUTILATED CURRENCY</div>
@@ -1595,34 +1623,36 @@
 
     </main>
 
-    <!-- Bottom Navigation Dock -->
-    <nav class="bottom-nav">
+    <!-- Clean 5-Tab Monochrome Vector Bottom Navigation Dock -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
       <button class="nav-tab-btn active" data-tab="tab-home">
-        <span class="nav-icon">🏠</span>
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/></svg>
+        </span>
         <span class="nav-label" data-i18n="tabHome">Home</span>
       </button>
       <button class="nav-tab-btn" data-tab="tab-scanner">
-        <span class="nav-icon">📷</span>
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h2"/><path d="M16 3h2a2 2 0 0 1 2 2v2"/><path d="M20 17v2a2 2 0 0 1-2 2h-2"/><path d="M8 21H6a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+        </span>
         <span class="nav-label" data-i18n="tabScanner">Scanner</span>
       </button>
       <button class="nav-tab-btn" data-tab="tab-grid">
-        <span class="nav-icon">📐</span>
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </span>
         <span class="nav-label" data-i18n="tabGrid">Grid</span>
       </button>
-      <button class="nav-tab-btn" data-tab="tab-database">
-        <span class="nav-icon">📚</span>
-        <span class="nav-label" data-i18n="tabGuides">Guides</span>
-      </button>
-      <button class="nav-tab-btn" data-tab="tab-locator">
-        <span class="nav-icon">📍</span>
-        <span class="nav-label" data-i18n="tabBanks">Banks</span>
-      </button>
       <button class="nav-tab-btn" data-tab="tab-dossier">
-        <span class="nav-icon">📑</span>
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </span>
         <span class="nav-label" data-i18n="tabDossier">Dossier</span>
       </button>
       <button class="nav-tab-btn" data-tab="tab-vault">
-        <span class="nav-icon">💼</span>
+        <span class="nav-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h4"/><circle cx="16" cy="12" r="1"/></svg>
+        </span>
         <span class="nav-label" data-i18n="tabVault">Vault</span>
       </button>
     </nav>
@@ -2395,7 +2425,8 @@
     <div class="modal-card modal-vault-pin-card">
       <div class="vault-auth-header">
         <div class="vault-auth-emblem-wrap">
-          <img src="logos/mog-kintsugi-medallion.png" alt="Monument of Greed Security" class="vault-auth-logo">
+          <img src="logos/company_logo_gold.png" alt="Alumungandr Security Emblem" class="vault-auth-logo brand-logo-gold">
+          <img src="logos/company_logo_dark.png" alt="Alumungandr Security Emblem" class="vault-auth-logo brand-logo-dark">
         </div>
         <h3 id="vault-auth-title" class="vault-auth-title" data-i18n="pinModalTitle">Salvage Vault Security Lock</h3>
         <p id="vault-auth-subtitle" class="vault-auth-subtitle" data-i18n="pinModalSubtitle">Enter your 4-digit security PIN to unlock financial records</p>
@@ -2531,6 +2562,7 @@
 
   <script src="i18n.js"></script>
   <script src="currency_i18n.js"></script>
+  <script src="mascot_piggy.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

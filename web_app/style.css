@@ -26,154 +26,214 @@
   --shadow-clay: 0 12px 28px rgba(180, 100, 60, 0.15);
 }
 
-/* THEME 1: Warm Clay & Peach (Default, InShot Mobile Reference) */
+/* THEME 1: Warm Clay Light (Clean Editorial Light Mode) */
 body.theme-clay-peach {
-  --bg-gradient: linear-gradient(180deg, #f9c28d 0%, #fa9572 45%, #f67b5e 100%);
-  --bg-solid: #fa9572;
-  --bg-card: #ffffff;
-  --bg-card-subtle: #fff5ee;
-  --text-main: #2b1f1d;
-  --text-muted: #7d6560;
-  --text-on-accent: #ffffff;
-  
-  --accent-pink: #f43f5e;
-  --accent-peach: #fb7185;
-  --accent-coral: #f97316;
-  --accent-tangerine: #f59e0b;
-  --accent-mint: #10b981;
-  --accent-dark: #1e1e1e;
-  
-  --border-light: rgba(0, 0, 0, 0.07);
-  --border-active: #fa7051;
-  
-  --pill-bg: rgba(255, 255, 255, 0.65);
-  --pill-text: #4a342f;
-  --pill-active-bg: #1f1b1a;
-  --pill-active-text: #ffffff;
-  
-  --bottom-nav-bg: rgba(255, 255, 255, 0.94);
-  --bottom-nav-border: rgba(0, 0, 0, 0.08);
-  --bottom-nav-active: #fa613e;
+  --bg-gradient: linear-gradient(180deg, #F7F3EC 0%, #EFE9DF 55%, #E8DFD1 100%);
+  --bg-solid: #F7F3EC;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F4EFE6;
+  --text-main: #1C1917;
+  --text-muted: #6B625B;
+  --text-on-accent: #FFFFFF;
+
+  --gold-accent: #9A6B22;
+  --gold-hairline: rgba(154, 107, 34, 0.28);
+  --emerald-cta: #13734C;
+  --emerald-glow: #10B981;
+
+  --accent-pink: #13734C;
+  --accent-peach: #C9862A;
+  --accent-coral: #B45309;
+  --accent-tangerine: #D97706;
+  --accent-mint: #10B981;
+  --accent-dark: #1C1917;
+
+  --border-light: rgba(28, 25, 23, 0.10);
+  --border-active: #13734C;
+
+  --pill-bg: rgba(28, 25, 23, 0.06);
+  --pill-text: #44403C;
+  --pill-active-bg: #13734C;
+  --pill-active-text: #FFFFFF;
+
+  --bottom-nav-bg: rgba(255, 253, 249, 0.96);
+  --bottom-nav-border: rgba(28, 25, 23, 0.09);
+  --bottom-nav-active: #13734C;
 }
 
 /* THEME 2: Vault Emerald (Central Banking & Currency) */
 body.theme-vault-emerald {
-  --bg-gradient: linear-gradient(180deg, #134e35 0%, #0d3826 45%, #072217 100%);
-  --bg-solid: #0d3826;
-  --bg-card: #184732;
-  --bg-card-subtle: #123726;
-  --text-main: #f0fdf4;
-  --text-muted: #a7f3d0;
-  --text-on-accent: #052e16;
-  
-  --accent-pink: #34d399;
-  --accent-peach: #10b981;
+  --bg-gradient: linear-gradient(180deg, #0D2D20 0%, #081F16 50%, #05130D 100%);
+  --bg-solid: #081F16;
+  --bg-card: #103224;
+  --bg-card-subtle: #0B251A;
+  --text-main: #F0FDF4;
+  --text-muted: #9FD8BE;
+  --text-on-accent: #042113;
+
+  --gold-accent: #E6C78A;
+  --gold-hairline: rgba(230, 199, 138, 0.28);
+  --emerald-cta: #148C5E;
+  --emerald-glow: #34D399;
+
+  --accent-pink: #34D399;
+  --accent-peach: #10B981;
   --accent-coral: #059669;
-  --accent-tangerine: #f59e0b;
-  --accent-mint: #10b981;
+  --accent-tangerine: #E6C78A;
+  --accent-mint: #10B981;
   --accent-dark: #047857;
-  
-  --border-light: rgba(255, 255, 255, 0.12);
-  --border-active: #34d399;
-  
-  --pill-bg: rgba(255, 255, 255, 0.15);
-  --pill-text: #d1fae5;
-  --pill-active-bg: #34d399;
-  --pill-active-text: #064e3b;
-  
-  --bottom-nav-bg: rgba(14, 43, 30, 0.95);
-  --bottom-nav-border: rgba(255, 255, 255, 0.1);
-  --bottom-nav-active: #34d399;
+
+  --border-light: rgba(230, 199, 138, 0.16);
+  --border-active: #34D399;
+
+  --pill-bg: rgba(255, 255, 255, 0.10);
+  --pill-text: #D1FAE5;
+  --pill-active-bg: #34D399;
+  --pill-active-text: #042113;
+
+  --bottom-nav-bg: rgba(8, 28, 20, 0.96);
+  --bottom-nav-border: rgba(230, 199, 138, 0.14);
+  --bottom-nav-active: #34D399;
 }
 
-/* THEME 3: Obsidian OLED (True Black & Neon Highlights) */
+/* THEME 3: Obsidian Treasury Dark (DEFAULT — Private-Bank Obsidian, Gold & Emerald) */
 body.theme-obsidian-oled {
-  --bg-gradient: linear-gradient(180deg, #121214 0%, #000000 60%, #000000 100%);
-  --bg-solid: #000000;
-  --bg-card: #141416;
-  --bg-card-subtle: #1c1c20;
-  --text-main: #f9fafb;
-  --text-muted: #9ca3af;
-  --text-on-accent: #000000;
-  
-  --accent-pink: #ec4899;
-  --accent-peach: #06b6d4;
-  --accent-coral: #3b82f6;
-  --accent-tangerine: #f59e0b;
-  --accent-mint: #10b981;
-  --accent-dark: #00f5d4;
-  
-  --border-light: rgba(255, 255, 255, 0.12);
-  --border-active: #00f5d4;
-  
-  --pill-bg: #222226;
-  --pill-text: #e5e7eb;
-  --pill-active-bg: #00f5d4;
-  --pill-active-text: #000000;
-  
-  --bottom-nav-bg: rgba(18, 18, 20, 0.95);
-  --bottom-nav-border: rgba(255, 255, 255, 0.1);
-  --bottom-nav-active: #00f5d4;
+  --bg-gradient: linear-gradient(180deg, #0F1317 0%, #0A0D10 55%, #07090B 100%);
+  --bg-solid: #0A0D10;
+  --bg-card: #12171B;
+  --bg-card-subtle: #181E24;
+  --text-main: #F3F4F6;
+  --text-muted: #98A2AE;
+  --text-on-accent: #07130D;
+
+  --gold-accent: #E6C78A;
+  --gold-hairline: rgba(230, 199, 138, 0.34);
+  --emerald-cta: #158258;
+  --emerald-glow: #38E39A;
+
+  --accent-pink: #158258;
+  --accent-peach: #E6C78A;
+  --accent-coral: #1B9A69;
+  --accent-tangerine: #E6C78A;
+  --accent-mint: #38E39A;
+  --accent-dark: #38E39A;
+
+  --border-light: rgba(230, 199, 138, 0.14);
+  --border-active: #38E39A;
+
+  --pill-bg: #1A2027;
+  --pill-text: #D7DCE2;
+  --pill-active-bg: #158258;
+  --pill-active-text: #FFFFFF;
+
+  --bottom-nav-bg: rgba(11, 14, 18, 0.96);
+  --bottom-nav-border: rgba(230, 199, 138, 0.14);
+  --bottom-nav-active: #38E39A;
 }
 
 /* THEME 4: Royal Gold & Navy */
 body.theme-royal-gold {
-  --bg-gradient: linear-gradient(180deg, #1e293b 0%, #0f172a 50%, #020617 100%);
-  --bg-solid: #0f172a;
-  --bg-card: #1e293b;
-  --bg-card-subtle: #273549;
-  --text-main: #f8fafc;
-  --text-muted: #cbd5e1;
-  --text-on-accent: #0f172a;
-  
-  --accent-pink: #f59e0b;
-  --accent-peach: #fbbf24;
-  --accent-coral: #d97706;
-  --accent-tangerine: #b45309;
-  --accent-mint: #10b981;
-  --accent-dark: #f59e0b;
-  
-  --border-light: rgba(255, 255, 255, 0.1);
-  --border-active: #fbbf24;
-  
-  --pill-bg: rgba(255, 255, 255, 0.12);
-  --pill-text: #e2e8f0;
-  --pill-active-bg: #f59e0b;
-  --pill-active-text: #0f172a;
-  
-  --bottom-nav-bg: rgba(15, 23, 42, 0.95);
-  --bottom-nav-border: rgba(255, 255, 255, 0.1);
-  --bottom-nav-active: #fbbf24;
+  --bg-gradient: linear-gradient(180deg, #162033 0%, #0C1322 55%, #060A14 100%);
+  --bg-solid: #0C1322;
+  --bg-card: #151F33;
+  --bg-card-subtle: #1C2942;
+  --text-main: #F8FAFC;
+  --text-muted: #B8C4D8;
+  --text-on-accent: #0F172A;
+
+  --gold-accent: #F5C25B;
+  --gold-hairline: rgba(245, 194, 91, 0.34);
+  --emerald-cta: #168A5C;
+  --emerald-glow: #F5C25B;
+
+  --accent-pink: #F59E0B;
+  --accent-peach: #FBBF24;
+  --accent-coral: #D97706;
+  --accent-tangerine: #F5C25B;
+  --accent-mint: #10B981;
+  --accent-dark: #F5C25B;
+
+  --border-light: rgba(245, 194, 91, 0.16);
+  --border-active: #F5C25B;
+
+  --pill-bg: rgba(255, 255, 255, 0.09);
+  --pill-text: #E2E8F0;
+  --pill-active-bg: #F5C25B;
+  --pill-active-text: #0F172A;
+
+  --bottom-nav-bg: rgba(11, 18, 32, 0.96);
+  --bottom-nav-border: rgba(245, 194, 91, 0.15);
+  --bottom-nav-active: #F5C25B;
 }
 
 /* THEME 5: Cyber Mint */
 body.theme-cyber-mint {
-  --bg-gradient: linear-gradient(180deg, #1e293b 0%, #111827 50%, #030712 100%);
-  --bg-solid: #111827;
-  --bg-card: #1f2937;
-  --bg-card-subtle: #2d3748;
-  --text-main: #f9fafb;
-  --text-muted: #94a3b8;
-  --text-on-accent: #022c22;
-  
-  --accent-pink: #10b981;
-  --accent-peach: #34d399;
+  --bg-gradient: linear-gradient(180deg, #0D1A26 0%, #08121B 55%, #04090F 100%);
+  --bg-solid: #08121B;
+  --bg-card: #101F2E;
+  --bg-card-subtle: #16293C;
+  --text-main: #F0F9FF;
+  --text-muted: #93B4C9;
+  --text-on-accent: #022C22;
+
+  --gold-accent: #7CE8DF;
+  --gold-hairline: rgba(56, 232, 214, 0.28);
+  --emerald-cta: #0F8B7D;
+  --emerald-glow: #22D3EE;
+
+  --accent-pink: #10B981;
+  --accent-peach: #34D399;
   --accent-coral: #059669;
-  --accent-tangerine: #06b6d4;
-  --accent-mint: #10b981;
-  --accent-dark: #10b981;
-  
-  --border-light: rgba(255, 255, 255, 0.1);
-  --border-active: #34d399;
-  
-  --pill-bg: rgba(255, 255, 255, 0.1);
-  --pill-text: #e2e8f0;
-  --pill-active-bg: #10b981;
-  --pill-active-text: #022c22;
-  
-  --bottom-nav-bg: rgba(17, 24, 39, 0.95);
-  --bottom-nav-border: rgba(255, 255, 255, 0.1);
-  --bottom-nav-active: #10b981;
+  --accent-tangerine: #22D3EE;
+  --accent-mint: #10B981;
+  --accent-dark: #22D3EE;
+
+  --border-light: rgba(56, 232, 214, 0.14);
+  --border-active: #22D3EE;
+
+  --pill-bg: rgba(255, 255, 255, 0.09);
+  --pill-text: #E2F4F8;
+  --pill-active-bg: #22D3EE;
+  --pill-active-text: #022C22;
+
+  --bottom-nav-bg: rgba(8, 18, 27, 0.96);
+  --bottom-nav-border: rgba(56, 232, 214, 0.14);
+  --bottom-nav-active: #22D3EE;
+}
+
+/* THEME 6 (SECRET — Dec 1 to Dec 31 ONLY): Winter Treasury & Gold */
+body.theme-secret-christmas {
+  --bg-gradient: linear-gradient(180deg, #091E17 0%, #06140F 55%, #040D0A 100%);
+  --bg-solid: #06140F;
+  --bg-card: #0E231B;
+  --bg-card-subtle: #143025;
+  --text-main: #FAF6EC;
+  --text-muted: #A9C2B6;
+  --text-on-accent: #FAF6EC;
+
+  --gold-accent: #F0C973;
+  --gold-hairline: rgba(240, 201, 115, 0.38);
+  --emerald-cta: #B82B2B;
+  --emerald-glow: #3EE09A;
+
+  --accent-pink: #C83232;
+  --accent-peach: #F0C973;
+  --accent-coral: #A82323;
+  --accent-tangerine: #F0C973;
+  --accent-mint: #34D399;
+  --accent-dark: #F0C973;
+
+  --border-light: rgba(240, 201, 115, 0.20);
+  --border-active: #F0C973;
+
+  --pill-bg: rgba(240, 201, 115, 0.10);
+  --pill-text: #F2E8D0;
+  --pill-active-bg: #C83232;
+  --pill-active-text: #FFFDF7;
+
+  --bottom-nav-bg: rgba(6, 20, 15, 0.96);
+  --bottom-nav-border: rgba(240, 201, 115, 0.20);
+  --bottom-nav-active: #F0C973;
 }
 
 /* --------------------------------------------------------------------------
@@ -189,13 +249,17 @@ body.theme-cyber-mint {
 html {
   min-height: 100%;
   height: 100%;
-  background-color: #0a0d14 !important;
+  background-color: #0A0D10;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   min-height: 100%;
   margin: 0;
   padding: 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   overflow-x: hidden;
   overflow-y: auto;
   font-family: var(--font-sans);
@@ -6153,7 +6217,6 @@ button,
               box-shadow 0.18s ease, 
               background-color 0.18s ease, 
               border-color 0.18s ease;
-  will-change: transform;
 }
 
 button:active,
@@ -6650,4 +6713,1105 @@ button:active,
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(56, 189, 248, 0.4);
 }
+
+/* ==========================================================================
+   LUXURY TREASURY UI FUSION, REORGANIZED DRAWER, BOUNCING ORBS & MINTY 3D
+   ========================================================================== */
+
+/* Dual-Variant Extracted Company Hex Logo Switching */
+.brand-logo-gold { display: block; }
+.brand-logo-dark { display: none; }
+body.theme-clay-peach .brand-logo-gold { display: none; }
+body.theme-clay-peach .brand-logo-dark { display: block; }
+
+/* 1. De-cluttered Sovereign Treasury Top Header (Zero "Mon..." Truncation) */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+  background: var(--bottom-nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--gold-hairline, var(--border-light));
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.top-bar .icon-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card-subtle);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.top-bar .icon-btn:hover {
+  border-color: var(--gold-accent, #E6C78A);
+}
+.top-bar .top-back-btn {
+  width: auto;
+  padding: 0 9px;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.brand-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+.brand-logo-wrap {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.top-brand-logo-img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+}
+.brand-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.75rem, 2.7vw, 0.94rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-accent, #E6C78A);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
+}
+
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.currency-selector-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.35));
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.currency-selector-pill:hover {
+  border-color: var(--gold-accent, #E6C78A);
+}
+.currency-selector-pill .curr-arrow {
+  color: var(--gold-accent, #E6C78A);
+  font-size: 10px;
+}
+
+.minty-header-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.35));
+  background: var(--bg-card);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.minty-header-wrap canvas {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+/* 2. Reorganized Slide-Over Side Drawer (Pinned Header + Clean Scrollable Body + Compact Footer) */
+.app-drawer {
+  height: 100vh;
+  height: 100dvh;
+  width: 326px;
+  max-width: 88vw;
+  overflow: hidden;
+  background: var(--bg-solid);
+  border-right: 1px solid var(--gold-hairline, var(--border-light));
+}
+.drawer-header {
+  flex-shrink: 0;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 14px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.drawer-logo-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--gold-hairline, var(--border-light));
+  box-shadow: none;
+  padding: 5px;
+}
+.drawer-logo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: contain;
+}
+.drawer-brand-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-accent, #E6C78A);
+}
+.drawer-brand-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.drawer-close-btn {
+  position: static;
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card-subtle);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drawer-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px 18px;
+}
+
+.drawer-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+.drawer-section-head .drawer-section-title {
+  margin: 0;
+}
+.drawer-section-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 16px 0 8px;
+}
+.drawer-section-title:first-child {
+  margin-top: 0;
+}
+
+.drawer-menu-list {
+  gap: 3px;
+}
+.drawer-nav-link {
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  gap: 10px;
+  border: 1px solid transparent;
+}
+.drawer-nav-link.active {
+  background: var(--bg-card);
+  border-color: var(--gold-hairline, var(--border-active));
+  color: var(--gold-accent, var(--border-active));
+}
+.drawer-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  color: var(--text-muted);
+}
+.drawer-nav-link.active .drawer-nav-icon {
+  color: var(--emerald-glow, #38E39A);
+}
+
+/* 2-Column Visual Live Theme Swatch Grid */
+.drawer-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.drawer-theme-grid .theme-select-btn {
+  padding: 8px 9px;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  min-width: 0;
+}
+.drawer-theme-grid .theme-select-btn.active {
+  border-color: var(--gold-accent, #E6C78A);
+  background: var(--bg-card-subtle);
+  box-shadow: 0 0 0 1px var(--gold-hairline, rgba(230, 199, 138, 0.25));
+}
+.theme-swatch-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+.theme-swatch-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.theme-swatch-text strong {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.theme-swatch-text small {
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.drawer-holiday-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(200, 50, 50, 0.2);
+  border: 1px solid rgba(240, 201, 115, 0.45);
+  color: #F0C973;
+}
+.drawer-status-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 227, 154, 0.14);
+  border: 1px solid rgba(56, 227, 154, 0.35);
+  color: var(--emerald-glow, #38E39A);
+}
+.drawer-status-pill.is-off {
+  background: var(--bg-card-subtle);
+  border-color: var(--border-light);
+  color: var(--text-muted);
+}
+
+/* Minty Behavior Controls inside Side Drawer */
+.minty-segmented {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  margin-bottom: 7px;
+}
+.minty-seg-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.minty-seg-btn.active {
+  background: var(--gold-accent, #E6C78A);
+  color: #0B1210;
+}
+body.theme-clay-peach .minty-seg-btn.active {
+  background: #13734C;
+  color: #FFFFFF;
+}
+.minty-behavior-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+.minty-behavior-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.minty-segmented-compact {
+  margin: 0;
+  padding: 2px;
+  gap: 2px;
+  background: var(--bg-solid);
+  flex: 0 1 auto;
+}
+.minty-segmented-compact .minty-seg-btn {
+  flex: 0 1 auto;
+  padding: 4px 8px;
+  font-size: 10.5px;
+}
+.minty-behavior-hint {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Drawer Audio Toggle & Language Select & List Links */
+.drawer-toggle-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+}
+.drawer-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.drawer-toggle-icon { font-size: 16px; flex-shrink: 0; }
+.drawer-toggle-title { font-size: 12.5px; font-weight: 700; color: var(--text-main); }
+.drawer-toggle-sub { font-size: 10.5px; color: var(--text-muted); display: block; }
+.drawer-pill-toggle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-card-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+.drawer-pill-toggle.on {
+  background: var(--emerald-cta, #158258);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.drawer-lang-selector-row {
+  padding: 0;
+}
+.drawer-lang-select {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.drawer-legal-accordion {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.drawer-legal-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.drawer-legal-accordion summary::-webkit-details-marker { display: none; }
+.drawer-legal-accordion .drawer-legal-box {
+  border-radius: 0;
+  border-top: 1px solid var(--border-light);
+  padding: 10px 11px;
+}
+
+.drawer-link-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+.drawer-list-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+}
+.drawer-list-item:last-child { border-bottom: none; }
+.drawer-list-item:hover { background: var(--bg-card-subtle); }
+.drawer-chevron { color: var(--text-muted); font-size: 16px; line-height: 1; }
+
+.drawer-footer {
+  flex-shrink: 0;
+  padding: 11px 14px calc(11px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-light);
+}
+.charter-mini-wrap {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.charter-mini-seal {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* 3. Luxury Hero Vault Card + Upgraded Sovereign Bouncing Currency Orbs */
+.luxury-vault-hero-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 16px 16px 14px;
+  margin-bottom: 14px;
+  background: radial-gradient(circle at 50% 44%, rgba(22, 138, 92, 0.24) 0%, var(--bg-card) 68%);
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.34));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+body.theme-clay-peach .luxury-vault-hero-card {
+  background: radial-gradient(circle at 50% 44%, rgba(19, 115, 76, 0.10) 0%, #FFFFFF 70%);
+  box-shadow: 0 10px 26px rgba(28, 25, 23, 0.07);
+}
+body.theme-secret-christmas .luxury-vault-hero-card {
+  background: radial-gradient(circle at 50% 44%, rgba(24, 118, 78, 0.28) 0%, #0D231B 68%);
+  border-color: rgba(240, 201, 115, 0.45);
+}
+
+.vault-hero-topline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.vault-hero-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+.vault-eyebrow {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vault-curr-switch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 54%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.3));
+  color: var(--text-main);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.theme-clay-peach .vault-curr-switch-chip {
+  background: var(--bg-card-subtle);
+}
+.vault-curr-switch-chip #workflow-currency-name {
+  min-width: 0;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vault-dial-stage {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0 10px;
+}
+.vault-tick-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(56, 227, 154, 0.55) 0deg 1.4deg,
+    transparent 1.4deg 6deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 64%, #000 66%, #000 72%, transparent 74%);
+  mask-image: radial-gradient(circle, transparent 64%, #000 66%, #000 72%, transparent 74%);
+  pointer-events: none;
+  opacity: 0.8;
+}
+body.theme-clay-peach .vault-tick-ring {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(19, 115, 76, 0.48) 0deg 1.4deg,
+    transparent 1.4deg 6deg
+  );
+}
+body.theme-secret-christmas .vault-tick-ring {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(240, 201, 115, 0.65) 0deg 1.5deg,
+    transparent 1.5deg 6deg
+  );
+}
+
+/* Upgraded Interactive Bouncing Currency Orbs Dish inside Emerald Vault Ring */
+.vault-dial-stage .tactile-tray-dish {
+  width: 158px !important;
+  height: 158px !important;
+  min-width: 158px !important;
+  min-height: 158px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 50% 42%, rgba(20, 74, 54, 0.68) 0%, rgba(10, 17, 20, 0.92) 72%) !important;
+  border: 3px solid var(--emerald-glow, #38E39A) !important;
+  box-shadow:
+    0 0 28px rgba(56, 227, 154, 0.34),
+    inset 0 0 24px rgba(56, 227, 154, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+body.theme-clay-peach .vault-dial-stage .tactile-tray-dish {
+  background: radial-gradient(circle at 50% 42%, #F1FAF5 0%, #E3F3EA 74%) !important;
+  border-color: #13734C !important;
+  box-shadow: 0 8px 24px rgba(19, 115, 76, 0.18), inset 0 0 18px rgba(19, 115, 76, 0.10) !important;
+}
+body.theme-secret-christmas .vault-dial-stage .tactile-tray-dish {
+  border-color: #3EE09A !important;
+  box-shadow:
+    0 0 26px rgba(62, 224, 154, 0.32),
+    0 0 12px rgba(240, 201, 115, 0.28),
+    inset 0 0 22px rgba(240, 201, 115, 0.15) !important;
+}
+
+.vault-dial-stage .dish-glow-rim {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.25));
+  pointer-events: none;
+}
+
+/* Cohesive Luxury Treasury Currency Balls (Brushed Gold Hero + Smoked Emerald/Platinum Coins) */
+.vault-dial-stage .phys-token {
+  width: 24px;
+  height: 24px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gold-accent, #E6C78A) !important;
+  background: radial-gradient(circle at 32% 28%, rgba(230, 199, 138, 0.24), rgba(14, 34, 28, 0.88)) !important;
+  border: 1.25px solid rgba(230, 199, 138, 0.42) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.28) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  z-index: 1;
+}
+body.theme-clay-peach .vault-dial-stage .phys-token {
+  color: #13734C !important;
+  background: radial-gradient(circle at 32% 28%, #FFFFFF, #DDF2E7) !important;
+  border: 1.25px solid rgba(19, 115, 76, 0.35) !important;
+  box-shadow: 0 2px 6px rgba(19, 115, 76, 0.16) !important;
+  text-shadow: none;
+}
+.vault-dial-stage .phys-token.hero-token {
+  width: 28px;
+  height: 28px;
+  font-size: 0.88rem;
+  color: #0B1511 !important;
+  background: radial-gradient(circle at 32% 28%, #FFF2C9, #D8A444) !important;
+  border: 1.5px solid #FCE29B !important;
+  box-shadow: 0 3px 12px rgba(230, 199, 138, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.75) !important;
+  text-shadow: none;
+  z-index: 2;
+}
+
+/* Crisp Editorial Center Readout Floating Cleanly Above the Bouncing Coins */
+.vault-dial-center-readout {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(10, 16, 18, 0.76) 0%, rgba(10, 16, 18, 0.35) 75%, transparent 100%);
+}
+body.theme-clay-peach .vault-dial-center-readout {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.45) 75%, transparent 100%);
+}
+.vault-pct-figure {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold-accent, #E6C78A);
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+body.theme-clay-peach .vault-pct-figure {
+  color: #13734C;
+  text-shadow: none;
+}
+.vault-pct-caption {
+  margin-top: 3px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  max-width: 110px;
+  line-height: 1.25;
+}
+
+.vault-covered-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.vault-covered-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--emerald-glow, #38E39A);
+  color: #061710;
+  font-size: 10px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 4. Balanced Action Hierarchy (Emerald Primary CTA + Gold-Rimmed Secondary Row) */
+.home-actions-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.btn-luxury-primary {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 227, 154, 0.45);
+  background: linear-gradient(135deg, var(--emerald-cta, #158258) 0%, #106A47 100%);
+  color: #F7E8C3;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(21, 130, 88, 0.34);
+  transition: transform 0.14s ease, box-shadow 0.15s ease;
+}
+body.theme-secret-christmas .btn-luxury-primary {
+  background: linear-gradient(135deg, #B82B2B 0%, #8E1E1E 100%);
+  border-color: rgba(240, 201, 115, 0.55);
+  color: #FFF7E2;
+  box-shadow: 0 10px 26px rgba(184, 43, 43, 0.34);
+}
+.btn-luxury-primary:active { transform: scale(0.985); }
+
+.home-secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.btn-luxury-secondary {
+  padding: 13px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.34));
+  background: var(--bg-card);
+  color: var(--gold-accent, #E6C78A);
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+.btn-luxury-secondary svg {
+  color: var(--emerald-glow, #38E39A);
+  flex-shrink: 0;
+}
+.btn-luxury-secondary:hover {
+  background: var(--bg-card-subtle);
+  border-color: var(--gold-accent, #E6C78A);
+}
+.btn-luxury-secondary:active { transform: scale(0.98); }
+
+/* 5. Refined Statutory Rule Card & Micro-Indicators */
+.luxury-statute-card {
+  border-radius: 16px !important;
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.28)) !important;
+  background: var(--bg-card) !important;
+  padding: 14px !important;
+  margin-bottom: 16px !important;
+  animation: none !important;
+  gap: 0 !important;
+}
+.statute-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.luxury-statute-card .simple-consumer-rule {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-main);
+  margin: 0;
+}
+.luxury-statute-card .simple-consumer-rule strong {
+  color: var(--gold-accent, #E6C78A);
+}
+.luxury-statute-card .info-circle-btn {
+  flex-shrink: 0;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  margin-left: 0;
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.42));
+  background: var(--bg-card-subtle);
+  color: var(--gold-accent, #E6C78A);
+  font-size: 12px;
+}
+body.theme-clay-peach .luxury-statute-card .info-circle-btn {
+  border-color: rgba(19, 115, 76, 0.4);
+  color: #13734C;
+}
+
+.statute-micro-checks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  margin-bottom: 10px;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+.statute-micro-checks > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.statute-micro-checks svg {
+  color: var(--emerald-glow, #38E39A);
+  opacity: 0.85;
+}
+
+.luxury-statute-card .curr-quick-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.luxury-statute-card .btn-curr-action {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card-subtle);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.luxury-statute-card .btn-curr-action.accent {
+  border-color: var(--gold-hairline, rgba(230, 199, 138, 0.4));
+  color: var(--gold-accent, #E6C78A);
+}
+.luxury-statute-card .btn-curr-action.primary {
+  background: var(--emerald-cta, #158258);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+/* Monochrome Forensic Tool Icon Badges */
+.tool-tile-icon-wrap {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 11px !important;
+  background: var(--bg-card-subtle) !important;
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.25)) !important;
+  color: var(--gold-accent, #E6C78A) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tool-tile-icon-wrap.bg-shield,
+.tool-tile-icon-wrap.atm-accent {
+  color: var(--emerald-glow, #38E39A) !important;
+}
+
+/* 6. Clean 5-Tab Monochrome Vector Bottom Navigation Dock */
+.bottom-nav {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  align-items: center;
+  padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+  background: var(--bottom-nav-bg) !important;
+  border-top: 1px solid var(--bottom-nav-border) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.bottom-nav .nav-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 2px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.bottom-nav .nav-tab-btn .nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: inherit;
+  line-height: 1;
+}
+.bottom-nav .nav-tab-btn .nav-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.bottom-nav .nav-tab-btn.active {
+  color: var(--bottom-nav-active);
+}
+.bottom-nav .nav-tab-btn.active .nav-icon svg {
+  filter: drop-shadow(0 0 6px rgba(56, 227, 154, 0.45));
+}
+
+/* Vault PIN Logo Emblem */
+.vault-auth-emblem-wrap {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 10px;
+  border-radius: 14px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--gold-hairline, rgba(230, 199, 138, 0.35));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.vault-auth-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+/* 7. Autonomous Seamless 3D Cyber-Piggy Mascot ("Minty") Layer */
+#minty-roamer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.25s ease;
+}
+#minty-roamer-layer.minty-dodged {
+  opacity: 0;
+  pointer-events: none;
+}
+#minty-roamer-actor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 104px;
+  height: 104px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  transform-origin: center center;
+}
+#minty-roamer-actor:active { cursor: grabbing; }
+#minty-roamer-layer.minty-dodged #minty-roamer-actor { pointer-events: none; }
+
+#minty-speech-bubble {
+  position: fixed;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--gold-accent, #E6C78A);
+  border-radius: 12px;
+  padding: 7px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 96;
+}
+#minty-speech-bubble.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Below-the-fold Luxury Cards Cohesion */
+.fintech-summary-card,
+.reciprocity-card,
+.tactile-chart-card,
+.guide-feed-card {
+  border-color: var(--gold-hairline, var(--border-light));
+}
+.contrast-anchor-banner {
+  background: linear-gradient(135deg, rgba(16, 46, 35, 0.85), rgba(11, 18, 16, 0.96));
+  border-color: var(--gold-hairline, rgba(230, 199, 138, 0.25));
+}
+body.theme-clay-peach .contrast-anchor-banner {
+  background: linear-gradient(135deg, #163E2E, #0F2B20);
+}
+.contrast-badge,
+.gift-card-badge,
+.fintech-currency-symbol {
+  color: var(--gold-accent, #E6C78A);
+}
+.statutory-quote-box {
+  border-left-color: var(--emerald-glow, #38E39A);
+}
+
+@media (max-width: 540px) {
+  .top-bar {
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
+    gap: 5px;
+  }
+  .top-bar .top-back-btn {
+    width: 34px;
+    padding: 0;
+  }
+  .top-bar .top-back-btn .top-back-label {
+    display: none;
+  }
+  .brand-title {
+    font-size: clamp(0.72rem, 2.9vw, 0.86rem);
+    letter-spacing: 0.03em;
+  }
+  .currency-selector-pill {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
 
